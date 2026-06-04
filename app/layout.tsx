@@ -11,14 +11,14 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.baseUrl),
   title: {
     template: `%s - ${siteConfig.name}`,
-    default: `Apps & AI Systems | ${siteConfig.name}`,
+    default: `AI Development Partner for Australian SMEs | ${siteConfig.name}`,
   },
   description:
-    'Pixel & Byte builds web apps, mobile apps, and AI systems, including $2k AI MVPs delivered in 5 days.',
+    'Pixel & Byte is an AI development studio on the Gold Coast. We build AI agents, workflows, integrations, and custom software for Australian SMEs — built to be used, not just demoed.',
   openGraph: {
-    title: `Apps & AI Systems | ${siteConfig.name}`,
+    title: `AI Development Partner for Australian SMEs | ${siteConfig.name}`,
     description:
-      'Web apps, mobile apps, and AI-powered MVPs built to ship.',
+      'AI agents, workflows, integrations, and custom software for Australian SMEs.',
     url: siteConfig.baseUrl,
     siteName: siteConfig.name,
     type: 'website',

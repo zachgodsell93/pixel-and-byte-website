@@ -45,9 +45,7 @@ export function SiteHeader() {
               href={siteConfig.announcement.href}
               className="group flex max-w-full min-w-0 items-center gap-2 font-medium"
             >
-              <span className="rounded bg-[#2d5a4a] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-normal text-white">
-                {siteConfig.announcement.badge}
-              </span>
+              <span className="h-1.5 w-1.5 flex-none rounded-full bg-[#2f6f5e]" />
               <span className="min-w-0 truncate text-white/85">
                 {siteConfig.announcement.text}
               </span>
@@ -99,7 +97,7 @@ export function SiteHeader() {
           <div className="hidden items-center gap-3 lg:flex">
             <Link
               href={siteConfig.primaryCta.href}
-              className="rounded-lg bg-[#2d5a4a] px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-[#2d5a4a]/20 transition hover:-translate-y-0.5 hover:bg-[#24483c]"
+              className="rounded-lg bg-[#2f6f5e] px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-[#2f6f5e]/20 transition hover:-translate-y-0.5 hover:bg-[#265948]"
             >
               {siteConfig.primaryCta.label}
             </Link>
@@ -134,7 +132,7 @@ export function SiteHeader() {
             <Link
               href={siteConfig.primaryCta.href}
               onClick={() => setMenuOpen(false)}
-              className="mt-5 flex justify-center rounded-lg bg-[#2d5a4a] px-4 py-3 text-sm font-semibold text-white"
+              className="mt-5 flex justify-center rounded-lg bg-[#2f6f5e] px-4 py-3 text-sm font-semibold text-white"
             >
               {siteConfig.primaryCta.label}
             </Link>

@@ -25,11 +25,11 @@ export function Button({
       'bg-white text-[#171717] shadow-sm shadow-black/10 hover:-translate-y-0.5 hover:bg-[#f1eee8]',
     resolvedVariant === 'primary' &&
       !invert &&
-      'bg-[#2d5a4a] text-white shadow-sm shadow-[#2d5a4a]/20 hover:-translate-y-0.5 hover:bg-[#24483c] hover:shadow-lg hover:shadow-[#2d5a4a]/25',
+      'bg-[#2f6f5e] text-white shadow-sm shadow-[#2f6f5e]/20 hover:-translate-y-0.5 hover:bg-[#265948] hover:shadow-lg hover:shadow-[#2f6f5e]/25',
     resolvedVariant === 'secondary' &&
-      'border border-black/15 bg-transparent text-[#171717] hover:-translate-y-0.5 hover:border-[#2d5a4a] hover:text-[#2d5a4a]',
+      'border border-black/15 bg-transparent text-[#171717] hover:-translate-y-0.5 hover:border-[#2f6f5e] hover:text-[#2f6f5e]',
     resolvedVariant === 'ghost' &&
-      'px-0 py-0 text-[#2d5a4a] hover:text-[#24483c]',
+      'px-0 py-0 text-[#2f6f5e] hover:text-[#265948]',
     className,
   )
 

@@ -17,7 +17,7 @@ function Field({
 }) {
   const id = useId()
   const className =
-    'mt-2 w-full rounded-lg border border-black/15 bg-white px-4 py-3 text-sm text-[#171717] outline-none transition placeholder:text-[#aaa39a] focus:border-[#2d5a4a] focus:ring-4 focus:ring-[#2d5a4a]/10'
+    'mt-2 w-full rounded-lg border border-black/15 bg-white px-4 py-3 text-sm text-[#171717] outline-none transition placeholder:text-[#aaa39a] focus:border-[#2f6f5e] focus:ring-4 focus:ring-[#2f6f5e]/10'
 
   return (
     <div>
@@ -100,18 +100,18 @@ export function ContactForm() {
       className="rounded-lg border border-black/10 bg-white p-6 shadow-xl shadow-black/5 sm:p-8"
     >
       <h2 className="text-2xl font-medium tracking-normal text-[#171717]">
-        Tell us what you are trying to build
+        Send a message
       </h2>
       <p className="mt-3 text-sm leading-6 text-[#686864]">
-        Share the app, workflow, bottleneck, or AI idea. We will reply with the
-        best next step.
+        Tell us where your team loses time. We&apos;ll reply with an honest take
+        on whether AI can help and what it would take to build.
       </p>
 
       {formStatus.type && (
         <div
           className={
             formStatus.type === 'success'
-              ? 'mt-6 rounded-lg border border-[#2d5a4a]/20 bg-[#2d5a4a]/10 p-4 text-sm font-medium text-[#2d5a4a]'
+              ? 'mt-6 rounded-lg border border-[#2f6f5e]/20 bg-[#2f6f5e]/10 p-4 text-sm font-medium text-[#2f6f5e]'
               : 'mt-6 rounded-lg border border-red-200 bg-red-50 p-4 text-sm font-medium text-red-700'
           }
         >
@@ -132,12 +132,22 @@ export function ContactForm() {
           <Field label="Company" name="company" autoComplete="organization" />
           <Field label="Phone" type="tel" name="phone" autoComplete="tel" />
         </div>
-        <Field label="Message" name="message" required multiline />
+        <Field
+          label="What are you trying to solve?"
+          name="message"
+          required
+          multiline
+        />
       </div>
 
       <Button type="submit" className="mt-8 w-full sm:w-auto" disabled={isSubmitting}>
         {isSubmitting ? 'Sending...' : 'Send message'}
       </Button>
+
+      <p className="mt-4 text-xs leading-5 text-[#8a847a]">
+        No sales pressure. Just a straight conversation about what&apos;s
+        possible.
+      </p>
     </form>
   )
 }

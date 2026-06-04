@@ -100,7 +100,7 @@ export function WorkScroller() {
             key={item.title}
             className="flex w-[18rem] flex-none snap-start flex-col border-b border-black/10 py-6 sm:w-[21rem]"
           >
-            <div className="mb-6 flex h-11 w-11 items-center justify-center rounded-lg bg-[#ece9e2] text-sm font-semibold text-[#2d5a4a]">
+            <div className="mb-6 flex h-11 w-11 items-center justify-center rounded-lg bg-[#ece9e2] text-sm font-semibold text-[#2f6f5e]">
               {item.title.charAt(0)}
             </div>
             <h3 className="text-xl font-medium tracking-normal text-[#171717]">
@@ -119,7 +119,7 @@ export function WorkScroller() {
             <p className="mt-4 text-sm leading-6 text-[#686864]">
               {item.description}
             </p>
-            <p className="mt-6 text-sm font-medium leading-6 text-[#2d5a4a]">
+            <p className="mt-6 text-sm font-medium leading-6 text-[#2f6f5e]">
               {item.outcome}
             </p>
           </article>

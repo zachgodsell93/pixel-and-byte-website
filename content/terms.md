@@ -10,13 +10,14 @@ By accessing or using our Services, you agree to be bound by these Terms. If you
 
 ## 2. Services Description
 
-Pixel and Byte is an AI Agency/Studio that offers consulting services and development of AI Solutions, including but not limited to:
+Pixel and Byte is an AI development studio that offers consulting and development of AI solutions, including but not limited to:
 
-- Autonomous AI Agents
-- AI Workflow Automation
-- Conversational AI (Chatbots)
-- Voice AI Agents
-- Data Analytics & Business Intelligence with AI
+- AI Agents & Assistants
+- Workflow Automation
+- AI Integrations
+- Custom AI Software
+- AI Strategy & Audit
+- Scale & Support
 
 ## 3. Eligibility
 

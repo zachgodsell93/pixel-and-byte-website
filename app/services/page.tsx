@@ -10,7 +10,7 @@ import { services } from '@/content/services'
 export const metadata: Metadata = {
   title: 'Services',
   description:
-    'Web apps, mobile apps, AI systems, MVP sprints, rapid prototypes, and scale migrations from Pixel & Byte.',
+    'AI agents, workflow automation, integrations, custom software, strategy, and ongoing support for Australian SMEs.',
 }
 
 export default function Services() {
@@ -19,16 +19,12 @@ export default function Services() {
       <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
         <SectionHeader
           eyebrow="Services"
-          title={
-            <>
-              Built to <span className="font-serif italic">ship</span>
-            </>
-          }
+          title="Everything you need to put AI to work."
           centered
         >
           <p>
-            Product and AI development services for getting from idea to
-            working software quickly.
+            From a single automated workflow to a custom platform with AI at its
+            core — here&apos;s how we help SMEs get real value from AI.
           </p>
         </SectionHeader>
 
@@ -58,7 +54,7 @@ export default function Services() {
                   {service.tags.slice(0, 3).map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-lg bg-[#2d5a4a]/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-normal text-[#2d5a4a]"
+                      className="rounded-lg bg-[#2f6f5e]/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-normal text-[#2f6f5e]"
                     >
                       {tag}
                     </span>
@@ -84,11 +80,12 @@ export default function Services() {
               Not sure where to start?
             </h2>
             <p className="mt-3 max-w-2xl text-base leading-7 text-[#686864]">
-              Start with the $2k AI MVP sprint. It is designed to get the first
-              working version in front of real users fast.
+              Start with an AI Strategy &amp; Audit. We map where AI will
+              actually pay off in your business — and where it won&apos;t —
+              before anything gets built.
             </p>
           </div>
-          <Button href="/mvp">Get Your MVP</Button>
+          <Button href="/services/ai-strategy-audit">Explore the audit</Button>
         </div>
       </section>
 

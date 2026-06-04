@@ -6,12 +6,41 @@ import { Button } from '@/components/Button'
 import { ContactSection } from '@/components/ContactSection'
 import { SectionHeader } from '@/components/SectionHeader'
 import { WorkScroller } from '@/components/WorkScroller'
-import { about, hero, platformStrip, processSteps } from '@/content/site'
+import {
+  hero,
+  pillars,
+  platformStrip,
+  processOverview,
+  processSteps,
+  selectedWork,
+  servicesOverview,
+  whyUs,
+} from '@/content/site'
 import { services } from '@/content/services'
 
 export const metadata: Metadata = {
   description:
-    'Pixel & Byte builds web apps, mobile apps, and AI systems, including $2k AI MVPs delivered in 5 days.',
+    'Pixel & Byte is an AI development studio on the Gold Coast. We build AI agents, workflows, integrations, and custom software for Australian SMEs — built to be used, not just demoed.',
+}
+
+function Pillars() {
+  return (
+    <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
+      <SectionHeader eyebrow={pillars.eyebrow} title={pillars.title} />
+      <div className="mt-12 grid gap-px overflow-hidden border border-black/10 bg-black/10 lg:grid-cols-3">
+        {pillars.items.map((item) => (
+          <article key={item.title} className="bg-[#f8f7f4] p-7">
+            <h3 className="text-xl font-medium tracking-normal text-[#171717]">
+              {item.title}
+            </h3>
+            <p className="mt-3 text-sm leading-6 text-[#686864]">
+              {item.description}
+            </p>
+          </article>
+        ))}
+      </div>
+    </section>
+  )
 }
 
 function PlatformStrip() {
@@ -47,24 +76,44 @@ function PlatformStrip() {
   )
 }
 
-function ServicesPreview() {
+function WhyUs() {
+  return (
+    <section className="border-y border-black/10 bg-white/55 px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
+      <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1fr_1fr] lg:items-start">
+        <SectionHeader eyebrow={whyUs.eyebrow} title={whyUs.title}>
+          <p>{whyUs.body}</p>
+        </SectionHeader>
+        <div className="divide-y divide-black/10 border-y border-black/10">
+          {whyUs.points.map((point) => (
+            <div key={point.title} className="py-5">
+              <h3 className="text-base font-semibold text-[#171717]">
+                {point.title}
+              </h3>
+              <p className="mt-2 text-sm leading-6 text-[#686864]">
+                {point.description}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function ServicesOverview() {
   return (
     <section id="services" className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
-      <SectionHeader
-        eyebrow="Services"
-        title={
-          <>
-            Built to <span className="font-serif italic">ship</span>
-          </>
-        }
-      >
-        <p>
-          Apps, AI-powered products, prototypes, and migrations for teams that
-          need to get from idea to production.
-        </p>
-      </SectionHeader>
+      <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <SectionHeader
+          eyebrow={servicesOverview.eyebrow}
+          title={servicesOverview.title}
+        />
+        <Button href="/services" variant="secondary" className="self-start">
+          {servicesOverview.cardCta}
+        </Button>
+      </div>
 
-      <div className="mt-12 grid overflow-hidden border border-black/10 bg-black/10 lg:grid-cols-3">
+      <div className="mt-12 grid overflow-hidden border border-black/10 bg-black/10 sm:grid-cols-2 lg:grid-cols-3">
         {services.map((service, index) => (
           <Link
             key={service.slug}
@@ -80,8 +129,11 @@ function ServicesPreview() {
             <p className="mt-3 text-sm leading-6 text-[#686864]">
               {service.shortDescription}
             </p>
-            <div className="mt-6 text-sm font-semibold text-[#2d5a4a]">
-              Learn more <span className="transition group-hover:translate-x-1">-&gt;</span>
+            <div className="mt-6 text-sm font-semibold text-[#2f6f5e]">
+              Learn more{' '}
+              <span className="inline-block transition group-hover:translate-x-1">
+                -&gt;
+              </span>
             </div>
           </Link>
         ))}
@@ -90,74 +142,44 @@ function ServicesPreview() {
   )
 }
 
-function AboutPreview() {
+function SelectedWork() {
   return (
-    <section id="about" className="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[0.85fr_1.15fr] lg:px-12">
-      <div className="overflow-hidden rounded-lg bg-[#ece9e2]">
-        <Image
-          src={about.image}
-          alt=""
-          sizes="(min-width: 1024px) 34rem, 100vw"
-          className="aspect-[4/5] h-full w-full object-cover grayscale"
-        />
-      </div>
-      <div>
-        <SectionHeader eyebrow={about.eyebrow} title={about.title}>
-          <p>{about.intro}</p>
-        </SectionHeader>
-        <p className="mt-6 max-w-3xl text-lg font-light leading-8 text-[#686864]">
-          {about.body}
-        </p>
-        <div className="mt-10 divide-y divide-black/10 border-y border-black/10">
-          {about.details.map((detail) => (
-            <div
-              key={detail.label}
-              className="grid gap-2 py-5 sm:grid-cols-[10rem_1fr]"
-            >
-              <div className="text-xs font-semibold uppercase tracking-normal text-[#8a847a]">
-                {detail.label}
-              </div>
-              <div className="font-medium text-[#171717]">{detail.value}</div>
-            </div>
-          ))}
+    <section id="work" className="border-y border-black/10 bg-white/55 px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
+      <div className="mx-auto max-w-7xl">
+        <SectionHeader eyebrow={selectedWork.eyebrow} title={selectedWork.title} />
+        <div className="mt-10">
+          <WorkScroller />
         </div>
       </div>
     </section>
   )
 }
 
-function ProcessPreview() {
+function ProcessTeaser() {
   return (
-    <section className="border-y border-black/10 bg-white/55 px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
-      <div className="mx-auto max-w-7xl">
-        <SectionHeader
-          eyebrow="Process"
-          title={
-            <>
-              Calm delivery, <span className="font-serif italic">clear steps</span>
-            </>
-          }
-        >
-          <p>
-            The same lightweight delivery rhythm applies whether the output is a
-            5-day MVP, full product build, AI system, or scale-ready migration.
-          </p>
+    <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
+      <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <SectionHeader eyebrow={processOverview.eyebrow} title={processOverview.title}>
+          <p>{processOverview.intro}</p>
         </SectionHeader>
-        <div className="mt-12 grid gap-px overflow-hidden border border-black/10 bg-black/10 lg:grid-cols-4">
-          {processSteps.map((step, index) => (
-            <article key={step.title} className="bg-[#f8f7f4] p-7">
-              <div className="mb-8 text-sm text-[#9c968d]">
-                {String(index + 1).padStart(2, '0')}
-              </div>
-              <h3 className="text-lg font-medium tracking-normal text-[#171717]">
-                {step.title}
-              </h3>
-              <p className="mt-3 text-sm leading-6 text-[#686864]">
-                {step.description}
-              </p>
-            </article>
-          ))}
-        </div>
+        <Button href="/process" variant="secondary" className="self-start">
+          See the full process
+        </Button>
+      </div>
+      <div className="mt-12 grid gap-px overflow-hidden border border-black/10 bg-black/10 lg:grid-cols-4">
+        {processSteps.map((step, index) => (
+          <article key={step.title} className="bg-[#f8f7f4] p-7">
+            <div className="mb-8 text-sm text-[#9c968d]">
+              {String(index + 1).padStart(2, '0')}
+            </div>
+            <h3 className="text-lg font-medium tracking-normal text-[#171717]">
+              {step.title}
+            </h3>
+            <p className="mt-3 text-sm leading-6 text-[#686864]">
+              {step.description}
+            </p>
+          </article>
+        ))}
       </div>
     </section>
   )
@@ -166,9 +188,13 @@ function ProcessPreview() {
 export default function Home() {
   return (
     <>
-      <section className="mx-auto flex min-h-[68vh] max-w-7xl flex-col items-center justify-center overflow-hidden px-5 py-16 text-center sm:px-8 sm:py-20 lg:px-12">
+      <section className="mx-auto flex min-h-[64vh] max-w-7xl flex-col items-center justify-center overflow-hidden px-5 py-16 text-center sm:px-8 sm:py-20 lg:px-12">
         <div className="w-full animate-fade-up">
-          <h1 className="mx-auto max-w-5xl text-5xl font-light tracking-normal text-[#171717] [text-wrap:balance] sm:text-7xl lg:text-8xl">
+          <span className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-4 py-1.5 text-xs font-semibold uppercase tracking-normal text-[#6b766f]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#2f6f5e]" />
+            {hero.badge}
+          </span>
+          <h1 className="mx-auto mt-7 max-w-5xl text-5xl font-light tracking-normal text-[#171717] [text-wrap:balance] sm:text-7xl lg:text-8xl">
             {hero.title}
             <br />
             <span className="font-serif italic">{hero.titleAccent}</span>
@@ -184,6 +210,7 @@ export default function Home() {
               {hero.ctas[1].label}
             </Button>
           </div>
+          <p className="mt-5 text-sm text-[#8a847a]">{hero.microcopy}</p>
         </div>
         <div className="mt-14 grid w-full max-w-3xl grid-cols-1 gap-8 border-t border-black/10 pt-10 sm:grid-cols-3">
           {hero.stats.map((stat) => (
@@ -199,28 +226,12 @@ export default function Home() {
         </div>
       </section>
 
+      <Pillars />
       <PlatformStrip />
-
-      <section id="work" className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
-        <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
-          <SectionHeader
-            eyebrow="Work"
-            title="Thoughtful AI meets real-world operations"
-          >
-            <p>
-              A snapshot of the apps, AI systems, prototypes, and product
-              rebuilds Pixel & Byte can design and ship.
-            </p>
-          </SectionHeader>
-        </div>
-        <div className="mt-10">
-          <WorkScroller />
-        </div>
-      </section>
-
-      <ServicesPreview />
-      <AboutPreview />
-      <ProcessPreview />
+      <WhyUs />
+      <ServicesOverview />
+      <SelectedWork />
+      <ProcessTeaser />
       <ContactSection />
     </>
   )

@@ -1,7 +1,7 @@
 import { Button } from '@/components/Button'
 import { ContactCards } from '@/components/ContactCards'
 import { SectionHeader } from '@/components/SectionHeader'
-import { siteConfig } from '@/content/site'
+import { closingCta, siteConfig } from '@/content/site'
 
 export function ContactSection() {
   return (
@@ -9,19 +9,11 @@ export function ContactSection() {
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-10 lg:grid-cols-[1fr_0.9fr] lg:items-center">
           <SectionHeader
-            eyebrow="Contact"
-            title={
-              <>
-                Ready to build something that{' '}
-                <span className="font-serif italic">ships?</span>
-              </>
-            }
+            eyebrow="Get started"
+            title={closingCta.title}
             className="[&_*]:text-white"
           >
-            <p className="text-white/65">
-              Start with a $2k AI MVP sprint, or send through the app or system
-              you want to build.
-            </p>
+            <p className="text-white/65">{closingCta.subtitle}</p>
           </SectionHeader>
           <div className="flex flex-col gap-4 sm:flex-row lg:justify-end">
             <Button href={siteConfig.primaryCta.href} invert>

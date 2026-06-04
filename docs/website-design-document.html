@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pixel &amp; Byte — Website Design Document</title>
+<style>
+  :root {
+    --bg: #f8f7f4;
+    --panel: #ffffff;
+    --ink: #171717;
+    --muted: #686864;
+    --soft: #8a847a;
+    --line: rgba(0,0,0,0.10);
+    --accent: #2f6f5e;
+    --accent-soft: #e7efe9;
+    --chip: #ece9e2;
+    --radius: 14px;
+    --maxw: 1040px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+  /* Header */
+  header.doc {
+    border-bottom: 1px solid var(--line);
+    background: linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
+    padding: 56px 0 40px;
+  }
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--soft);
+    margin: 0 0 14px;
+  }
+  header.doc h1 {
+    font-size: clamp(30px, 5vw, 46px);
+    font-weight: 300;
+    letter-spacing: -0.01em;
+    margin: 0 0 16px;
+    max-width: 22ch;
+    text-wrap: balance;
+  }
+  header.doc p.lede { font-size: 18px; color: var(--muted); max-width: 64ch; margin: 0; }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .pill {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 14px;
+  }
+
+  /* TOC */
+  nav.toc {
+    position: sticky; top: 0; z-index: 5;
+    background: rgba(248,247,244,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav.toc .wrap { display: flex; flex-wrap: wrap; gap: 4px 22px; padding-top: 14px; padding-bottom: 14px; }
+  nav.toc a { font-size: 13.5px; color: var(--muted); text-decoration: none; font-weight: 600; }
+  nav.toc a:hover { color: var(--accent); }
+
+  /* Sections */
+  section.block { padding: 52px 0; border-bottom: 1px solid var(--line); }
+  section.block > .wrap > .num {
+    font-size: 13px; color: var(--accent); font-weight: 700; letter-spacing: 0.08em; margin-bottom: 8px;
+  }
+  section.block h2 {
+    font-size: clamp(24px, 3.4vw, 34px);
+    font-weight: 350;
+    letter-spacing: -0.01em;
+    margin: 0 0 10px;
+    text-wrap: balance;
+  }
+  section.block > .wrap > p.intro { color: var(--muted); font-size: 17px; max-width: 70ch; margin: 0 0 28px; }
+  h3 { font-size: 18px; font-weight: 650; margin: 0 0 6px; }
+  h4 { font-size: 14px; font-weight: 700; margin: 0 0 4px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--soft); }
+  p { margin: 0 0 12px; }
+  .muted { color: var(--muted); }
+  .small { font-size: 14px; }
+
+  /* Cards & grids */
+  .grid { display: grid; gap: 16px; }
+  .g2 { grid-template-columns: repeat(2, 1fr); }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .g4 { grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 860px) { .g2, .g3, .g4 { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+  .card .tag {
+    display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--accent); background: var(--accent-soft);
+    border-radius: 6px; padding: 3px 8px; margin-bottom: 12px;
+  }
+  ul.clean { margin: 8px 0 0; padding-left: 18px; color: var(--muted); }
+  ul.clean li { margin-bottom: 6px; }
+
+  /* Wireframe blocks */
+  .wire {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .wire .row {
+    border-bottom: 1px dashed var(--line);
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .wire .row:last-child { border-bottom: none; }
+  .wire .label {
+    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em;
+    color: var(--soft); min-width: 92px;
+  }
+  .wire .content { font-size: 14px; color: var(--ink); }
+  .wire .bar { height: 10px; border-radius: 5px; background: var(--chip); }
+  .wire .ghost-btn {
+    display: inline-block; font-size: 12px; font-weight: 700; color: #fff; background: var(--accent);
+    border-radius: 7px; padding: 7px 14px;
+  }
+  .wire .ghost-btn.alt { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+  .tile-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .tile { flex: 1 1 0; min-width: 120px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px; font-size: 12.5px; color: var(--muted); }
+  .tile strong { color: var(--ink); display: block; font-size: 13px; margin-bottom: 2px; }
+
+  /* Swatches */
+  .swatches { display: flex; flex-wrap: wrap; gap: 12px; }
+  .swatch { width: 120px; }
+  .swatch .chip { height: 56px; border-radius: 10px; border: 1px solid var(--line); }
+  .swatch .name { font-size: 12px; font-weight: 700; margin-top: 8px; }
+  .swatch .hex { font-size: 11.5px; color: var(--soft); font-family: ui-monospace, Menlo, monospace; }
+
+  .type-sample .h { font-size: 34px; font-weight: 300; letter-spacing: -0.01em; }
+  .type-sample .b { font-size: 17px; color: var(--muted); }
+  .type-sample .e { text-transform: uppercase; letter-spacing: 0.12em; font-size: 12px; font-weight: 700; color: var(--soft); }
+  code.mono { font-family: ui-monospace, Menlo, monospace; background: var(--chip); padding: 2px 6px; border-radius: 5px; font-size: 13px; }
+
+  table.pages { width: 100%; border-collapse: collapse; font-size: 14px; }
+  table.pages th, table.pages td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.pages th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--soft); }
+  table.pages td:first-child { font-weight: 650; white-space: nowrap; }
+
+  footer.doc { padding: 40px 0 64px; }
+  footer.doc p { color: var(--soft); font-size: 13.5px; }
+  .legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: middle; }
+</style>
+</head>
+<body>
+
+<header class="doc">
+  <div class="wrap">
+    <p class="eyebrow">Design Document · v1</p>
+    <h1>Pixel &amp; Byte — Website Design &amp; Structure</h1>
+    <p class="lede">A blueprint for the new Pixel &amp; Byte site: an AI-native development partner for Australian SMEs. Inspired by the structure of dreamlaunch.studio, rebuilt around AI agents, workflows, integrations, and custom software. Pairs with <code class="mono">website-copy.md</code>.</p>
+    <div class="meta-row">
+      <span class="pill">Audience: Australian SMEs</span>
+      <span class="pill">Voice: Punchy &amp; confident</span>
+      <span class="pill">Stack: Next.js + React (existing)</span>
+      <span class="pill">Base: Gold Coast, QLD</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="wrap">
+    <a href="#overview">Overview</a>
+    <a href="#sitemap">Sitemap</a>
+    <a href="#visual">Visual direction</a>
+    <a href="#home">Home layout</a>
+    <a href="#pages">Page templates</a>
+    <a href="#components">Components</a>
+    <a href="#responsive">Responsive &amp; a11y</a>
+    <a href="#notes">Build notes</a>
+  </div>
+</nav>
+
+<!-- OVERVIEW -->
+<section class="block" id="overview">
+  <div class="wrap">
+    <div class="num">01</div>
+    <h2>Overview &amp; goals</h2>
+    <p class="intro">The site has one job: convince an SME owner or operator that Pixel &amp; Byte can put AI to work in their business — and make booking a call the obvious next step. Everything serves clarity and confidence.</p>
+    <div class="grid g3">
+      <div class="card">
+        <h3>Primary goal</h3>
+        <p class="muted small">Drive qualified strategy-call bookings from SME decision-makers. Every page ends in a clear path to <em>Book a strategy call</em>.</p>
+      </div>
+      <div class="card">
+        <h3>What's changing</h3>
+        <p class="muted small">Reposition from a general app/AI studio to a focused <strong>AI development partner</strong>. Drop the $2k MVP offer. Lead with agents, workflows, integrations, and custom AI software.</p>
+      </div>
+      <div class="card">
+        <h3>What we keep</h3>
+        <p class="muted small">The existing Next.js codebase, warm off-white aesthetic, credibility stats (10+ yrs, $30M+, 20+ shipped), and the platform logo strip.</p>
+      </div>
+    </div>
+    <div class="grid g3" style="margin-top:16px;">
+      <div class="card">
+        <h4>Differentiators to surface</h4>
+        <ul class="clean small">
+          <li>You work with the builder, not an account manager</li>
+          <li>Production systems, not demos</li>
+          <li>Outcome-first, honest about when AI isn't the answer</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Tone rules</h4>
+        <ul class="clean small">
+          <li>Short sentences. Plain words.</li>
+          <li>Confident headlines, grounded support copy</li>
+          <li>Lead with business outcomes, not model names</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Success signals</h4>
+        <ul class="clean small">
+          <li>Call bookings per week</li>
+          <li>Scroll depth to services / work</li>
+          <li>Contact-form completion rate</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SITEMAP -->
+<section class="block" id="sitemap">
+  <div class="wrap">
+    <div class="num">02</div>
+    <h2>Sitemap &amp; pages</h2>
+    <p class="intro">A lean set of pages. The Home page does most of the selling as a long scroll; deeper pages exist for buyers who want detail before they book.</p>
+    <table class="pages">
+      <thead>
+        <tr><th>Page</th><th>Route</th><th>Purpose</th><th>Priority</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Home</td><td><code class="mono">/</code></td><td>Full pitch as a single scroll: hero → pillars → proof → services → work → process → CTA.</td><td>P0</td></tr>
+        <tr><td>Services (index)</td><td><code class="mono">/services</code></td><td>All six services with outcomes and how-it-works. Anchored cards.</td><td>P0</td></tr>
+        <tr><td>Service detail</td><td><code class="mono">/services/[slug]</code></td><td>Deep dive per service. Reuse existing detail template.</td><td>P1</td></tr>
+        <tr><td>Work / Case studies</td><td><code class="mono">/work</code></td><td>Outcome-led case study grid. Proof that systems ship and run.</td><td>P0</td></tr>
+        <tr><td>Case study detail</td><td><code class="mono">/work/[slug]</code></td><td>Problem → build → result narrative with metrics.</td><td>P1</td></tr>
+        <tr><td>Process</td><td><code class="mono">/process</code></td><td>The 4-step path from idea to working system.</td><td>P1</td></tr>
+        <tr><td>About</td><td><code class="mono">/about</code></td><td>Studio story, SME focus, principles, details grid.</td><td>P0</td></tr>
+        <tr><td>Contact</td><td><code class="mono">/contact</code></td><td>Call booking + message form + details.</td><td>P0</td></tr>
+        <tr><td>Legal</td><td><code class="mono">/legal/privacy</code>, <code class="mono">/legal/terms</code></td><td>Privacy &amp; terms. Keep existing.</td><td>P2</td></tr>
+      </tbody>
+    </table>
+    <p class="small muted" style="margin-top:16px;"><strong>Global nav:</strong> Services · Work · Process · About · Contact + <span style="color:var(--accent);font-weight:700;">Book a strategy call</span> (button). <strong>Announcement bar:</strong> "Now taking on new AI builds for Q3 2026."</p>
+  </div>
+</section>
+
+<!-- VISUAL -->
+<section class="block" id="visual">
+  <div class="wrap">
+    <div class="num">03</div>
+    <h2>Visual direction</h2>
+    <p class="intro">Keep the existing warm, editorial off-white look — it reads as considered and premium, distinct from the cold blue of most AI sites. Add a single deep-green accent for energy and CTAs. Lots of whitespace, large light-weight headings, restrained colour.</p>
+
+    <div class="grid g2">
+      <div class="card">
+        <h4>Colour palette</h4>
+        <div class="swatches" style="margin-top:12px;">
+          <div class="swatch"><div class="chip" style="background:#f8f7f4;"></div><div class="name">Canvas</div><div class="hex">#F8F7F4</div></div>
+          <div class="swatch"><div class="chip" style="background:#ffffff;"></div><div class="name">Panel</div><div class="hex">#FFFFFF</div></div>
+          <div class="swatch"><div class="chip" style="background:#171717;"></div><div class="name">Ink</div><div class="hex">#171717</div></div>
+          <div class="swatch"><div class="chip" style="background:#686864;"></div><div class="name">Muted</div><div class="hex">#686864</div></div>
+          <div class="swatch"><div class="chip" style="background:#2f6f5e;"></div><div class="name">Accent</div><div class="hex">#2F6F5E</div></div>
+          <div class="swatch"><div class="chip" style="background:#ece9e2;"></div><div class="name">Chip</div><div class="hex">#ECE9E2</div></div>
+        </div>
+        <p class="small muted" style="margin-top:14px;">Accent is used sparingly: buttons, links, tags, step numbers. Everything else is ink/muted on canvas. <em>Swap the green for your real brand colour if you have one.</em></p>
+      </div>
+      <div class="card type-sample">
+        <h4>Typography</h4>
+        <p class="e" style="margin:12px 0 6px;">Eyebrow — uppercase, tracked</p>
+        <div class="h">Headlines stay light &amp; large</div>
+        <p class="b" style="margin-top:8px;">Body copy is calm and readable at 17–18px with generous line height. Sentences stay short.</p>
+        <p class="small muted" style="margin-top:12px;">Display: a refined grotesk or the existing site font at <code class="mono">font-weight:300</code>. Body: same family, 400. Don't introduce a second font without reason.</p>
+      </div>
+    </div>
+
+    <div class="grid g3" style="margin-top:16px;">
+      <div class="card">
+        <h4>Imagery</h4>
+        <p class="small muted">Grayscale, documentary-style photography (as the current About uses). Real screens of systems you've built where possible. Avoid generic robot/AI stock art.</p>
+      </div>
+      <div class="card">
+        <h4>Motion</h4>
+        <p class="small muted">Subtle fade-in-on-scroll (the existing <code class="mono">FadeIn</code> component). Nothing bouncy. Respect <code class="mono">prefers-reduced-motion</code>.</p>
+      </div>
+      <div class="card">
+        <h4>Shape language</h4>
+        <p class="small muted">Soft 12–14px radii, thin <code class="mono">rgba(0,0,0,0.1)</code> borders, hairline dividers, grid-of-tiles for stats and pillars.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOME LAYOUT -->
+<section class="block" id="home">
+  <div class="wrap">
+    <div class="num">04</div>
+    <h2>Home page — section-by-section</h2>
+    <p class="intro">Top to bottom. Each block below is a wireframe of the section, in order. Copy lives in <code class="mono">website-copy.md</code>.</p>
+
+    <div class="legend">
+      <span><span class="dot" style="background:var(--accent);"></span>Primary CTA</span>
+      <span><span class="dot" style="background:var(--chip);"></span>Placeholder media / bar</span>
+      <span><span class="dot" style="background:var(--accent-soft);"></span>Tag / chip</span>
+    </div>
+
+    <!-- Announcement + nav -->
+    <div class="wire" style="margin-top:18px;">
+      <div class="row"><span class="label">Bar</span><span class="content muted">Now taking on new AI builds for Q3 2026.</span></div>
+      <div class="row">
+        <span class="label">Nav</span>
+        <span class="content"><strong>Pixel &amp; Byte</strong></span>
+        <span class="content muted small" style="margin-left:auto;">Services · Work · Process · About · Contact</span>
+        <span class="ghost-btn">Book a strategy call</span>
+      </div>
+    </div>
+
+    <!-- Hero -->
+    <div class="wire">
+      <div class="row"><span class="label">Hero</span><span class="content"><span class="tile" style="display:inline-block;min-width:0;padding:4px 10px;">Badge: AI development partner</span></span></div>
+      <div class="row"><span class="label"></span><span class="content" style="font-size:26px;font-weight:300;">AI that actually works for your business.</span></div>
+      <div class="row"><span class="label"></span><span class="content muted small">Sub: We build the agents, workflows, integrations, and custom software that put AI to work across your whole business.</span></div>
+      <div class="row"><span class="label"></span><span class="ghost-btn">Book a strategy call</span><span class="ghost-btn alt">See our work</span><span class="content muted small">Booking for Q3 2026 · Gold Coast, Australia-wide</span></div>
+      <div class="row">
+        <span class="label">Stats</span>
+        <div class="tile-row" style="flex:1;">
+          <div class="tile"><strong>10+ yrs</strong>building software</div>
+          <div class="tile"><strong>$30M+</strong>volume handled</div>
+          <div class="tile"><strong>20+</strong>products shipped</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pillars -->
+    <div class="wire">
+      <div class="row"><span class="label">Pillars</span><span class="content muted small">"What we do" — three columns</span></div>
+      <div class="row">
+        <span class="label"></span>
+        <div class="tile-row" style="flex:1;">
+          <div class="tile"><strong>AI Agents &amp; Assistants</strong>Answer, qualify, process, act across your tools.</div>
+          <div class="tile"><strong>Workflows &amp; Automation</strong>Connect apps, automate the busywork.</div>
+          <div class="tile"><strong>Custom AI Software</strong>Apps &amp; platforms with AI at the core.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trust strip -->
+    <div class="wire">
+      <div class="row"><span class="label">Trust</span><span class="content muted small">Built on platforms you can trust and scale on</span></div>
+      <div class="row"><span class="label"></span>
+        <div class="tile-row" style="flex:1;">
+          <div class="tile" style="text-align:center;">OpenAI</div>
+          <div class="tile" style="text-align:center;">Anthropic</div>
+          <div class="tile" style="text-align:center;">Gemini</div>
+          <div class="tile" style="text-align:center;">Make</div>
+          <div class="tile" style="text-align:center;">n8n</div>
+          <div class="tile" style="text-align:center;">Relevance</div>
+          <div class="tile" style="text-align:center;">ElevenLabs</div>
+          <div class="tile" style="text-align:center;">Einstein</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Why us -->
+    <div class="wire">
+      <div class="row"><span class="label">Why us</span><span class="content">Most SMEs know AI can help. Few know where to start.</span></div>
+      <div class="row"><span class="label"></span>
+        <div class="tile-row" style="flex:1;">
+          <div class="tile"><strong>Outcome first</strong>We start with a business problem worth solving.</div>
+          <div class="tile"><strong>Built to last</strong>Production systems, not fragile demos.</div>
+          <div class="tile"><strong>The builder</strong>You talk to the person writing the code.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Services overview -->
+    <div class="wire">
+      <div class="row"><span class="label">Services</span><span class="content">From one workflow to a full AI rollout</span></div>
+      <div class="row"><span class="label"></span>
+        <div class="tile-row" style="flex:1;">
+          <div class="tile">AI Agents &amp; Assistants</div>
+          <div class="tile">Workflow Automation</div>
+          <div class="tile">AI Integrations</div>
+        </div>
+      </div>
+      <div class="row"><span class="label"></span>
+        <div class="tile-row" style="flex:1;">
+          <div class="tile">Custom AI Software</div>
+          <div class="tile">AI Strategy &amp; Audit</div>
+          <div class="tile">Scale &amp; Support</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Work -->
+    <div class="wire">
+      <div class="row"><span class="label">Work</span><span class="content">Real systems, running in real businesses</span></div>
+      <div class="row"><span class="label"></span>
+        <div class="tile-row" style="flex:1;">
+          <div class="tile"><span class="bar" style="margin-bottom:8px;"></span><strong>Doc-processing agent</strong>Cut 20 hrs/wk of data entry.</div>
+          <div class="tile"><span class="bar" style="margin-bottom:8px;"></span><strong>Custom quoting tool</strong>2-day job → 10 minutes.</div>
+          <div class="tile"><span class="bar" style="margin-bottom:8px;"></span><strong>AI support assistant</strong>Handles 60% of inbound.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Process teaser -->
+    <div class="wire">
+      <div class="row"><span class="label">Process</span><span class="content">A straight path from idea to working system</span></div>
+      <div class="row"><span class="label"></span>
+        <div class="tile-row" style="flex:1;">
+          <div class="tile"><strong>01</strong>Find the opportunity</div>
+          <div class="tile"><strong>02</strong>Build the first version</div>
+          <div class="tile"><strong>03</strong>Connect and deploy</div>
+          <div class="tile"><strong>04</strong>Scale what works</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Closing CTA -->
+    <div class="wire">
+      <div class="row"><span class="label">CTA</span><span class="content">Book a call today — by next week, AI is doing real work in your business.</span><span class="ghost-btn" style="margin-left:auto;">Book a strategy call</span></div>
+    </div>
+
+    <!-- Footer -->
+    <div class="wire">
+      <div class="row"><span class="label">Footer</span><span class="content muted small">Tagline · Services · Studio · Legal · © 2026 Pixel and Byte Pty Ltd</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE TEMPLATES -->
+<section class="block" id="pages">
+  <div class="wrap">
+    <div class="num">05</div>
+    <h2>Page templates</h2>
+    <p class="intro">Each inner page follows a consistent rhythm: page intro → content blocks → contact CTA. Below is what sits on each.</p>
+
+    <div class="grid g2">
+      <div class="card">
+        <span class="tag">/services</span>
+        <h3>Services index</h3>
+        <p class="muted small">Page intro headline + six service cards (title, short description, outcomes, 3-step "how it works"). Each links to a detail page. Ends with contact CTA. Reuse existing <code class="mono">services.ts</code> data, updated to the six new services.</p>
+      </div>
+      <div class="card">
+        <span class="tag">/services/[slug]</span>
+        <h3>Service detail</h3>
+        <p class="muted small">Hero with eyebrow + title + description + image. Outcomes list. "How it works" 3-step grid. Related services. Contact CTA. Reuse existing <code class="mono">ServiceDetailPage</code> component.</p>
+      </div>
+      <div class="card">
+        <span class="tag">/work</span>
+        <h3>Work / case studies</h3>
+        <p class="muted small">Outcome-led grid. Each card: result headline, tags, thumbnail. Sort by impact. The single most important credibility page — prioritise filling with real projects and metrics.</p>
+      </div>
+      <div class="card">
+        <span class="tag">/work/[slug]</span>
+        <h3>Case study detail</h3>
+        <p class="muted small">Narrative: the business → the problem → what we built → the result (with numbers) → tools used. Pull-quote from the client if available.</p>
+      </div>
+      <div class="card">
+        <span class="tag">/about</span>
+        <h3>About</h3>
+        <p class="muted small">Studio story (grayscale image + intro/body), SME-focus paragraph, details grid (location, serving, experience, focus, stack), principles, studio pull-quote. Copy already drafted.</p>
+      </div>
+      <div class="card">
+        <span class="tag">/process</span>
+        <h3>Process</h3>
+        <p class="muted small">Four numbered steps with description. Closing line "Most first builds are live within weeks." Contact CTA.</p>
+      </div>
+      <div class="card">
+        <span class="tag">/contact</span>
+        <h3>Contact</h3>
+        <p class="muted small">Headline, intro, contact option cards (email, book call, location), and message form (Name, Email, Company, "What are you trying to solve?"). Reassurance line under form.</p>
+      </div>
+      <div class="card">
+        <span class="tag">/legal/*</span>
+        <h3>Legal</h3>
+        <p class="muted small">Privacy &amp; terms. Keep existing markdown-driven pages. Update the business description line to match new positioning.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPONENTS -->
+<section class="block" id="components">
+  <div class="wrap">
+    <div class="num">06</div>
+    <h2>Component inventory</h2>
+    <p class="intro">Most of these already exist in the codebase. Reuse, restyle, and re-content rather than rebuild.</p>
+    <div class="grid g3">
+      <div class="card"><h3>SiteHeader</h3><p class="muted small">Nav + announcement bar + primary CTA. Update links &amp; CTA label.</p></div>
+      <div class="card"><h3>Hero</h3><p class="muted small">Badge, headline, subhead, dual CTA, stat tiles. New copy.</p></div>
+      <div class="card"><h3>Pillars / "What we do"</h3><p class="muted small">3-column feature row. New: agents / workflows / custom software.</p></div>
+      <div class="card"><h3>PlatformStrip</h3><p class="muted small">Logo row. Keep existing logos &amp; data.</p></div>
+      <div class="card"><h3>ValueProps</h3><p class="muted small">"Why us" 3-up. Restyle existing <code class="mono">Values</code>.</p></div>
+      <div class="card"><h3>ServiceCards / GridList</h3><p class="muted small">Six-up service grid. Reuse <code class="mono">GridList</code>.</p></div>
+      <div class="card"><h3>WorkScroller</h3><p class="muted small">Case study cards. Reuse existing component.</p></div>
+      <div class="card"><h3>ProcessSteps</h3><p class="muted small">Numbered 4-step grid. Update copy.</p></div>
+      <div class="card"><h3>SectionHeader / PageIntro</h3><p class="muted small">Eyebrow + heading + intro. Reuse as-is.</p></div>
+      <div class="card"><h3>Testimonial</h3><p class="muted small">Optional. Add when client quotes exist. Component already present.</p></div>
+      <div class="card"><h3>ContactSection / ContactForm</h3><p class="muted small">Reuse. Update field set &amp; reassurance line.</p></div>
+      <div class="card"><h3>SiteFooter</h3><p class="muted small">Update columns &amp; tagline to new positioning.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESPONSIVE / A11Y -->
+<section class="block" id="responsive">
+  <div class="wrap">
+    <div class="num">07</div>
+    <h2>Responsive &amp; accessibility</h2>
+    <div class="grid g2">
+      <div class="card">
+        <h4>Breakpoints</h4>
+        <ul class="clean small">
+          <li><strong>Mobile (&lt;640px):</strong> single column, stat tiles stack, nav collapses to a menu, CTA stays visible.</li>
+          <li><strong>Tablet (640–1024px):</strong> 2-up grids for services &amp; work.</li>
+          <li><strong>Desktop (&gt;1024px):</strong> 3–4-up grids, max content width ~1280px.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Accessibility</h4>
+        <ul class="clean small">
+          <li>WCAG AA contrast — verify accent on white passes for text vs. UI-only.</li>
+          <li>Semantic headings, one <code class="mono">h1</code> per page.</li>
+          <li>Visible focus states; full keyboard nav.</li>
+          <li>Respect <code class="mono">prefers-reduced-motion</code>; alt text on all imagery.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BUILD NOTES -->
+<section class="block" id="notes">
+  <div class="wrap">
+    <div class="num">08</div>
+    <h2>Build notes &amp; next steps</h2>
+    <div class="grid g2">
+      <div class="card">
+        <h4>Content updates needed in the codebase</h4>
+        <ul class="clean small">
+          <li><code class="mono">content/site.ts</code> — hero, about, process, nav, footer, drop <code class="mono">mvpOffer</code> &amp; MVP CTAs.</li>
+          <li><code class="mono">content/services.ts</code> — replace with the six new services.</li>
+          <li><code class="mono">content/work.ts</code> — add real case studies (highest priority for credibility).</li>
+          <li>Remove <code class="mono">/mvp</code> route &amp; references; update legal business description.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Open items for Zach</h4>
+        <ul class="clean small">
+          <li>Confirm brand accent colour (green is a placeholder).</li>
+          <li>Provide 3+ real case studies with metrics.</li>
+          <li>Confirm booking tool (Cal.com link?) for the primary CTA.</li>
+          <li>Any client testimonials (text or video) to include?</li>
+        </ul>
+      </div>
+    </div>
+    <p class="small muted" style="margin-top:18px;">Recommended order: ship Home + Services + About + Contact (P0) first, then layer in Work detail pages and Process. The single biggest lever on conversion will be real case studies with numbers.</p>
+  </div>
+</section>
+
+<footer class="doc">
+  <div class="wrap">
+    <p>Pixel &amp; Byte — Website Design Document · v1 · Pairs with website-copy.md · Prepared June 2026.</p>
+  </div>
+</footer>
+
+</body>
+</html>

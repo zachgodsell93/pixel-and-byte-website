@@ -22,12 +22,12 @@ export function ContactCards({
         <Link
           key={option.label}
           href={option.href}
-          className="group rounded-lg border border-black/10 bg-white p-5 text-left transition hover:-translate-y-1 hover:border-[#2d5a4a]/50 hover:shadow-xl hover:shadow-black/5"
+          className="group rounded-lg border border-black/10 bg-white p-5 text-left transition hover:-translate-y-1 hover:border-[#2f6f5e]/50 hover:shadow-xl hover:shadow-black/5"
         >
           <svg
             viewBox="0 0 24 24"
             aria-hidden="true"
-            className="mb-5 h-6 w-6 text-[#2d5a4a]"
+            className="mb-5 h-6 w-6 text-[#2f6f5e]"
           >
             <path
               d={iconPath[option.icon]}

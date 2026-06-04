@@ -3,12 +3,12 @@ import Image from 'next/image'
 
 import { ContactSection } from '@/components/ContactSection'
 import { SectionHeader } from '@/components/SectionHeader'
-import { about, processSteps, siteConfig } from '@/content/site'
+import { about } from '@/content/site'
 
 export const metadata: Metadata = {
   title: 'About',
   description:
-    'Learn about Pixel & Byte, an app and AI product studio based in Queensland.',
+    'Pixel & Byte is an AI-native development studio on the Gold Coast, building agents, workflows, integrations, and custom software for Australian SMEs.',
 }
 
 export default function About() {
@@ -25,18 +25,22 @@ export default function About() {
         </div>
         <div>
           <p className="mb-4 text-xs font-semibold uppercase tracking-normal text-[#6b766f]">
-            About
+            {about.eyebrow}
           </p>
           <h1 className="max-w-4xl text-5xl font-light tracking-normal text-[#171717] [text-wrap:balance] sm:text-6xl">
-            Apps and AI systems, built close to the work
+            {about.title}
           </h1>
           <p className="mt-7 text-lg leading-8 text-[#686864]">{about.intro}</p>
-          <p className="mt-5 text-lg leading-8 text-[#686864]">{about.body}</p>
+          {about.body.map((paragraph) => (
+            <p key={paragraph} className="mt-5 text-lg leading-8 text-[#686864]">
+              {paragraph}
+            </p>
+          ))}
         </div>
       </section>
 
       <section className="border-y border-black/10 bg-white/55 px-5 py-20 sm:px-8 lg:px-12">
-        <div className="mx-auto grid max-w-7xl gap-1 overflow-hidden border border-black/10 bg-black/10 lg:grid-cols-4">
+        <div className="mx-auto grid max-w-7xl gap-1 overflow-hidden border border-black/10 bg-black/10 sm:grid-cols-2 lg:grid-cols-5">
           {about.details.map((detail) => (
             <div key={detail.label} className="bg-[#f8f7f4] p-6">
               <div className="text-xs font-semibold uppercase tracking-normal text-[#8a847a]">
@@ -52,26 +56,20 @@ export default function About() {
 
       <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
         <SectionHeader
-          eyebrow="Principles"
-          title="A pragmatic delivery style for AI work"
-        >
-          <p>
-            Pixel & Byte treats software as product infrastructure. The first
-            build needs a clear user, a useful flow, and a path to the next
-            version.
-          </p>
-        </SectionHeader>
-        <div className="mt-12 grid gap-px overflow-hidden border border-black/10 bg-black/10 lg:grid-cols-4">
-          {processSteps.map((step, index) => (
-            <article key={step.title} className="bg-[#f8f7f4] p-7">
+          eyebrow={about.principles.eyebrow}
+          title={about.principles.title}
+        />
+        <div className="mt-12 grid gap-px overflow-hidden border border-black/10 bg-black/10 sm:grid-cols-2 lg:grid-cols-4">
+          {about.principles.items.map((item, index) => (
+            <article key={item.title} className="bg-[#f8f7f4] p-7">
               <div className="mb-8 text-sm text-[#9c968d]">
                 {String(index + 1).padStart(2, '0')}
               </div>
               <h2 className="text-lg font-medium tracking-normal text-[#171717]">
-                {step.title}
+                {item.title}
               </h2>
               <p className="mt-3 text-sm leading-6 text-[#686864]">
-                {step.description}
+                {item.description}
               </p>
             </article>
           ))}
@@ -84,9 +82,7 @@ export default function About() {
             Studio
           </p>
           <p className="mt-3 max-w-3xl text-2xl font-light leading-9 tracking-normal text-[#171717]">
-            {siteConfig.name} is intentionally focused: fewer handoffs, clearer
-            accountability, and build decisions made by people close to the
-            technical work.
+            {about.pullQuote}
           </p>
         </div>
       </section>

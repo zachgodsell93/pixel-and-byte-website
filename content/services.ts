@@ -1,11 +1,11 @@
 import type { StaticImageData } from 'next/image'
 
-import analyticsImage from '@/images/services/aibi.webp'
+import agentsImage from '@/images/services/aichatbot.webp'
 import automationImage from '@/images/services/aiautomationworkflow.jpeg'
-import chatbotImage from '@/images/services/aichatbot.webp'
-import consultingImage from '@/images/whiteboard.jpg'
-import mobileImage from '@/images/services/conversationalai.webp'
-import webAppImage from '@/images/laptop.jpg'
+import integrationsImage from '@/images/services/n8n-hubspot-stripe-sample-template.png'
+import scaleImage from '@/images/services/aibi.webp'
+import softwareImage from '@/images/laptop.jpg'
+import strategyImage from '@/images/whiteboard.jpg'
 
 export type Service = {
   slug: string
@@ -24,200 +24,195 @@ export type Service = {
 
 export const services: Service[] = [
   {
-    slug: 'web-applications',
-    eyebrow: 'Apps',
-    title: 'Web Applications',
+    slug: 'ai-agents-assistants',
+    eyebrow: 'Agents',
+    title: 'AI Agents & Assistants',
     shortDescription:
-      'Full-stack product development from first MVP to production platform.',
+      'Agents that handle real work — answering, qualifying, processing, and acting across your tools.',
     description:
-      'We design and build web apps with clean product flows, reliable backend logic, and the integrations needed to make the app useful from day one.',
-    image: webAppImage,
-    tags: ['Next.js', 'React', 'SaaS', 'Dashboards'],
+      'We build custom AI agents and assistants that go beyond chat. They read documents, pull from your systems, make decisions, and take action — handling the work that used to need a person watching a screen.',
+    image: agentsImage,
+    tags: ['AI agents', 'Assistants', 'Tool use', 'Production'],
     outcomes: [
-      'A polished product interface users can understand quickly',
-      'Backend logic, data models, and APIs built around the workflow',
-      'A deployable foundation that can scale beyond the first release',
+      'An agent shaped around a real task in your business, not a generic chatbot',
+      'Connections to your CRM, inbox, documents, and internal tools',
+      "Human review and fallback paths so it's safe to run in production",
     ],
     sections: [
       {
-        title: 'Product flow',
+        title: 'Scope the job',
         description:
-          'We define the core user journey, remove unnecessary screens, and build the first version around the action that matters.',
+          'We define exactly what the agent should do, what it should never do, and where a human stays in the loop.',
       },
       {
-        title: 'Full-stack build',
+        title: 'Build and connect',
         description:
-          'We handle frontend, backend, authentication, database, APIs, and deployment so the app works as a complete product.',
+          'We give it the tools, data, and memory it needs to be genuinely useful.',
       },
       {
-        title: 'Launch path',
+        title: 'Harden for production',
         description:
-          'We ship with the structure needed for testing, iteration, analytics, and a clear next release.',
+          'Logging, evaluations, and guardrails so it holds up outside a demo.',
       },
     ],
   },
   {
-    slug: 'ai-powered-systems',
-    eyebrow: 'AI',
-    title: 'AI-Powered Systems',
+    slug: 'workflow-automation',
+    eyebrow: 'Automation',
+    title: 'Workflow Automation',
     shortDescription:
-      'LLM features, agents, and automations that make apps smarter and teams faster.',
+      'Connect your apps and automate the manual work running in the background.',
     description:
-      'We build AI systems that plug into real products and workflows: chat, assistants, internal agents, document processing, voice, and decision support.',
+      "The repetitive tasks that eat your team's week — moving data between tools, chasing approvals, generating reports, updating records — get automated so people can focus on the work that matters.",
     image: automationImage,
-    tags: ['AI agents', 'LLMs', 'Automation', 'Tool use'],
+    tags: ['Workflows', 'Make', 'n8n', 'Integrations'],
     outcomes: [
-      'AI features shaped around a real product or operational task',
-      'Model, prompt, data, and tool connections designed as one system',
-      'Human review and fallback paths for safer production use',
+      'Your existing tools connected into one smooth flow',
+      'Manual, copy-paste tasks handled automatically',
+      "Clear visibility into what's running and what it's saving you",
     ],
     sections: [
       {
-        title: 'System design',
+        title: 'Map the process',
         description:
-          'We decide where AI belongs, what it should never do, which tools it can use, and how outputs should be reviewed.',
+          'We trace how work actually moves through your business today.',
       },
       {
-        title: 'Model integration',
+        title: 'Automate the busywork',
         description:
-          'We connect OpenAI, Anthropic, voice, search, vector stores, CRMs, documents, and internal APIs where needed.',
+          'We build the workflows that remove the manual steps.',
       },
       {
-        title: 'Operational polish',
+        title: 'Monitor and refine',
         description:
-          'We add logging, evaluations, error handling, and guardrails so the system is usable outside a demo.',
+          'We keep it reliable and improve it as your needs change.',
       },
     ],
   },
   {
-    slug: 'ai-mvp-sprint',
-    eyebrow: 'MVP',
-    title: '$2k AI MVP Sprint',
+    slug: 'ai-integrations',
+    eyebrow: 'Integrations',
+    title: 'AI Integrations',
     shortDescription:
-      'A working AI MVP in 5 days for founders who need to test the idea now.',
+      'Bring AI into the tools you already use — CRM, email, docs, support, operations.',
     description:
-      'We compress discovery, UX, build, and handover into a tight sprint that gives you a usable AI-powered MVP for $2,000 flat.',
-    image: consultingImage,
-    tags: ['$2k flat', '5 days', 'Prototype', 'Launch-ready'],
+      "You don't always need new software. Often the win is adding AI to the systems you already run. We integrate AI directly into your stack so it shows up where your team already works.",
+    image: integrationsImage,
+    tags: ['CRM', 'APIs', 'Embedded AI', 'Adoption'],
     outcomes: [
-      'A focused product prototype built around the core user flow',
-      'Working AI logic or automation where the product needs it',
-      'Clear launch, testing, and scale recommendations after handover',
+      'AI features inside the tools your team already uses every day',
+      'A clean integration that fits your existing data and permissions',
+      'No "rip and replace" — we build on what you have',
     ],
     sections: [
       {
-        title: 'Day 1 scope',
+        title: 'Audit the stack',
         description:
-          'We lock the problem, target user, must-have flow, and what will be left out of the first version.',
+          'We find where AI adds the most value in your current tools.',
       },
       {
-        title: 'Days 2-4 build',
+        title: 'Integrate cleanly',
         description:
-          'We build the interface, core logic, AI workflow, and integrations needed to make the MVP usable.',
+          'We connect models, data, and APIs without disrupting what works.',
       },
       {
-        title: 'Day 5 handover',
-        description:
-          'You get the working MVP, a walkthrough, and a practical recommendation for the next build step.',
+        title: 'Roll out and train',
+        description: 'We help your team actually adopt it.',
       },
     ],
   },
   {
-    slug: 'mobile-apps',
-    eyebrow: 'Mobile',
-    title: 'Mobile Apps',
+    slug: 'custom-ai-software',
+    eyebrow: 'Software',
+    title: 'Custom AI Software',
+    shortDescription: 'Web apps and platforms with AI built into the core.',
+    description:
+      'When off-the-shelf tools can\'t do what you need, we build it. Full-stack web apps, internal tools, and platforms designed around how your business runs — with AI built in from the start, not bolted on.',
+    image: softwareImage,
+    tags: ['Next.js', 'Full-stack', 'Platforms', 'AI-native'],
+    outcomes: [
+      'A polished product your team understands quickly',
+      'Backend logic, data models, and APIs built around your workflow',
+      'A foundation that scales well beyond the first release',
+    ],
+    sections: [
+      {
+        title: 'Design the flow',
+        description:
+          "We define the core user journey and cut everything that doesn't serve it.",
+      },
+      {
+        title: 'Build full-stack',
+        description:
+          'Frontend, backend, auth, database, APIs, deployment — handled.',
+      },
+      {
+        title: 'Launch and iterate',
+        description:
+          'We ship with the structure to test, learn, and grow.',
+      },
+    ],
+  },
+  {
+    slug: 'ai-strategy-audit',
+    eyebrow: 'Strategy',
+    title: 'AI Strategy & Audit',
     shortDescription:
-      'Native-feeling mobile products for internal tools, customer apps, and AI workflows.',
+      'A clear map of where AI will actually pay off in your business.',
     description:
-      'We build mobile-first product experiences that keep the core workflow fast, focused, and easy to use on the move.',
-    image: mobileImage,
-    tags: ['Mobile UX', 'Customer apps', 'Internal tools', 'AI features'],
+      "Not sure where to start? We'll look at how your business runs and show you exactly where AI saves time, cuts cost, or unlocks growth — and where it won't. Honest, practical, and tied to numbers.",
+    image: strategyImage,
+    tags: ['Audit', 'Roadmap', 'Prioritisation', 'Honest advice'],
     outcomes: [
-      'A mobile experience designed around the highest-frequency actions',
-      'Backend and API connections that support the product workflow',
-      'AI and automation features where they make the app more useful',
+      'A prioritised list of AI opportunities ranked by impact and effort',
+      'Clear recommendations on what to build, buy, or skip',
+      'A roadmap you can act on, with or without us',
     ],
     sections: [
       {
-        title: 'Mobile-first flow',
+        title: 'Discover',
         description:
-          'We design around the small-screen tasks users need to complete quickly, not desktop layouts squeezed into a phone.',
+          'We learn how your business and team actually operate.',
       },
       {
-        title: 'Connected backend',
+        title: 'Identify',
         description:
-          'We connect accounts, data, notifications, payments, AI systems, and internal tools as needed.',
+          'We pinpoint the highest-value places to apply AI.',
       },
       {
-        title: 'Iteration-ready',
+        title: 'Recommend',
         description:
-          'We keep the build lean so the app can evolve after real user feedback.',
+          'You get a clear, costed plan with a sensible first step.',
       },
     ],
   },
   {
-    slug: 'rapid-prototyping',
-    eyebrow: 'Prototype',
-    title: 'Rapid Prototyping',
-    shortDescription:
-      'Validate an idea quickly with the right mix of custom code, no-code, and AI.',
-    description:
-      'We help you move fast without pretending the prototype is the final product. The goal is to learn, test, and decide what deserves a stronger build.',
-    image: chatbotImage,
-    tags: ['No-code', 'Clickable demos', 'AI pilots', 'Validation'],
-    outcomes: [
-      'A prototype that makes the idea concrete',
-      'Fast feedback from users, buyers, or internal stakeholders',
-      'A clear decision on whether to scale, change, or stop',
-    ],
-    sections: [
-      {
-        title: 'Fast validation',
-        description:
-          'We choose the quickest credible build path for the question you need answered.',
-      },
-      {
-        title: 'Realistic demo',
-        description:
-          'The prototype should feel real enough to test, sell, pitch, or align a team around the next step.',
-      },
-      {
-        title: 'Scale decision',
-        description:
-          'We document what worked, what is fragile, and what needs custom development if the idea moves forward.',
-      },
-    ],
-  },
-  {
-    slug: 'scale-migration',
+    slug: 'scale-support',
     eyebrow: 'Scale',
-    title: 'Scale & Migration',
+    title: 'Scale & Support',
     shortDescription:
-      'Move from fragile prototypes or no-code tools into custom systems built for growth.',
+      'Harden what works, keep it running, and grow it as you do.',
     description:
-      'When an MVP starts working, we help rebuild the right parts into a cleaner, faster, more reliable custom stack.',
-    image: analyticsImage,
-    tags: ['No-code migration', 'Refactors', 'Data', 'Performance'],
+      'A working system is the start, not the finish. We keep your AI builds reliable, improve them as you learn, and rebuild the parts that need to scale as your business grows.',
+    image: scaleImage,
+    tags: ['Reliability', 'Monitoring', 'Iteration', 'Growth'],
     outcomes: [
-      'A clearer architecture for the next stage of growth',
-      'Cleaner data, permissions, integrations, and product logic',
-      'A path away from tool limits without losing what users already value',
+      'Ongoing reliability, monitoring, and improvements',
+      'A clear path from quick build to robust, scalable system',
+      'A partner who knows your stack and keeps it moving',
     ],
     sections: [
       {
-        title: 'Audit the current product',
-        description:
-          'We review what the prototype already proves, what breaks under load, and what should be rebuilt first.',
+        title: 'Stabilise',
+        description: 'We harden the systems carrying real load.',
       },
       {
-        title: 'Rebuild core systems',
-        description:
-          'We migrate the important workflows, data, and integrations into a custom stack designed for continued product work.',
+        title: 'Improve',
+        description: 'We iterate based on real usage and results.',
       },
       {
-        title: 'Keep shipping',
-        description:
-          'The migration plan protects active users while making the product easier to improve.',
+        title: 'Scale',
+        description: 'We rebuild and extend as your needs grow.',
       },
     ],
   },

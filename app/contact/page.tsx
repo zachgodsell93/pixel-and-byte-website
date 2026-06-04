@@ -8,7 +8,7 @@ import { siteConfig } from '@/content/site'
 export const metadata: Metadata = {
   title: 'Contact',
   description:
-    'Contact Pixel & Byte about web apps, mobile apps, AI systems, and AI MVPs.',
+    'Book a strategy call or send a message. We’ll tell you honestly whether AI can help your business and what it would take to build.',
 }
 
 export default function Contact() {
@@ -17,16 +17,11 @@ export default function Contact() {
       <div>
         <SectionHeader
           eyebrow="Contact"
-          title={
-            <>
-              Let&apos;s talk about the{' '}
-              <span className="font-serif italic">work</span>
-            </>
-          }
+          title="Tell us where your team loses time."
         >
           <p>
-            Send a note about the app, MVP, or AI system you want to build. If
-            the $2k sprint is the right fit, we will point you there.
+            Book a call or send a message. We&apos;ll tell you — honestly —
+            whether AI can help, and what it would take to build.
           </p>
         </SectionHeader>
         <div className="mt-10">
@@ -38,7 +33,7 @@ export default function Contact() {
           </p>
           <a
             href={`mailto:${siteConfig.email}`}
-            className="mt-2 block text-lg font-medium text-[#171717] transition hover:text-[#2d5a4a]"
+            className="mt-2 block text-lg font-medium text-[#171717] transition hover:text-[#2f6f5e]"
           >
             {siteConfig.email}
           </a>

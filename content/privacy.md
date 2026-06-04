@@ -4,7 +4,7 @@ _Last Updated: March 28, 2025_
 
 ## Introduction
 
-Welcome to Pixel and Byte ("we," "our," or "us"). We respect your privacy and are committed to protecting your personal data. This privacy policy explains how we collect, use, disclose, and safeguard your information when you visit our website or engage with our AI services, including Autonomous AI Agents, AI Workflow Automation, Conversational AI, Voice AI Agents, and Data Analytics & BI with AI.
+Welcome to Pixel and Byte ("we," "our," or "us"). We respect your privacy and are committed to protecting your personal data. This privacy policy explains how we collect, use, disclose, and safeguard your information when you visit our website or engage our AI development services, including AI agents and assistants, workflow automation, AI integrations, custom AI software, AI strategy and audits, and ongoing scale and support.
 
 Please read this privacy policy carefully. If you do not agree with the terms of this privacy policy, please do not access our website or use our services.
 

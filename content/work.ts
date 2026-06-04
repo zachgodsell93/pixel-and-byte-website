@@ -7,45 +7,24 @@ export type WorkItem = {
 
 export const workItems: WorkItem[] = [
   {
-    title: 'AI MVP sprint',
-    tags: ['AI', 'MVP'],
+    title: 'Document-processing agent',
+    tags: ['AI Agent', 'Document Processing', 'Operations'],
     description:
-      'Turned a rough product idea into a working AI-powered MVP with the first user flow, backend logic, and model integration.',
-    outcome: 'Built fast enough to test the concept with real users.',
+      'An agent that reads incoming documents, extracts the data that matters, and files it into the right systems — no person watching a screen.',
+    outcome: 'Cut 20 hours a week of manual data entry.',
   },
   {
-    title: 'SaaS web app',
-    tags: ['Web app', 'Development'],
+    title: 'Custom quoting tool',
+    tags: ['Custom Software', 'Workflow', 'Sales'],
     description:
-      'Built a full-stack app with authentication, dashboards, data workflows, and admin tools for a growing service business.',
-    outcome: 'Moved the team from spreadsheets into a focused operating system.',
+      'A purpose-built quoting tool that pulls live pricing, applies the rules, and generates a ready-to-send quote in a few clicks.',
+    outcome: 'Turned a 2-day job into a 10-minute one.',
   },
   {
     title: 'AI support assistant',
-    tags: ['AI systems', 'Chat'],
+    tags: ['AI Assistant', 'Customer Support', 'Integration'],
     description:
-      'Created a grounded assistant that answers product and service questions using approved business content and escalation rules.',
-    outcome: 'Faster responses without losing control of sensitive requests.',
-  },
-  {
-    title: 'Mobile workflow app',
-    tags: ['Mobile', 'Operations'],
-    description:
-      'Designed a mobile-first workflow for field and operations teams that needed quick actions away from the desk.',
-    outcome: 'A cleaner way to capture work, trigger follow-ups, and reduce admin.',
-  },
-  {
-    title: 'No-code to custom migration',
-    tags: ['Scale', 'Migration'],
-    description:
-      'Replanned a validated prototype into a custom architecture with clearer data, permissions, and product logic.',
-    outcome: 'Kept the learning from the MVP while removing tool limits.',
-  },
-  {
-    title: 'Automation layer',
-    tags: ['Automation', 'Integrations'],
-    description:
-      'Connected CRMs, forms, documents, and internal tools into repeatable workflows with AI steps where useful.',
-    outcome: 'Less manual handoff work and a better foundation for new product features.',
+      'A grounded support assistant that answers inbound questions from approved content and escalates anything sensitive to a human.',
+    outcome: 'Handles 60% of inbound questions automatically.',
   },
 ]

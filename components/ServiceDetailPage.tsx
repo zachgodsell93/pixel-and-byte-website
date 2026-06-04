@@ -1,10 +1,11 @@
 import Image from 'next/image'
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { Button } from '@/components/Button'
 import { ContactSection } from '@/components/ContactSection'
 import { SectionHeader } from '@/components/SectionHeader'
-import { getServiceBySlug } from '@/content/services'
+import { getServiceBySlug, services } from '@/content/services'
 
 export function ServiceDetailPage({ slug }: { slug: string }) {
   const service = getServiceBySlug(slug)
@@ -12,6 +13,8 @@ export function ServiceDetailPage({ slug }: { slug: string }) {
   if (!service) {
     notFound()
   }
+
+  const related = services.filter((item) => item.slug !== service.slug).slice(0, 3)
 
   return (
     <>
@@ -30,14 +33,14 @@ export function ServiceDetailPage({ slug }: { slug: string }) {
             {service.tags.map((tag) => (
               <span
                 key={tag}
-                className="rounded-lg bg-[#2d5a4a]/10 px-3 py-1 text-xs font-semibold uppercase tracking-normal text-[#2d5a4a]"
+                className="rounded-lg bg-[#2f6f5e]/10 px-3 py-1 text-xs font-semibold uppercase tracking-normal text-[#2f6f5e]"
               >
                 {tag}
               </span>
             ))}
           </div>
           <div className="mt-10 flex flex-wrap gap-3">
-            <Button href="/mvp">Get Your MVP</Button>
+            <Button href="/contact">Book a strategy call</Button>
             <Button href="/services" variant="secondary">
               View all services
             </Button>
@@ -53,22 +56,27 @@ export function ServiceDetailPage({ slug }: { slug: string }) {
         </div>
       </section>
 
-      <section className="border-y border-black/10 bg-white/55">
-        <div className="mx-auto grid max-w-7xl gap-1 px-5 py-1 sm:px-8 lg:grid-cols-3 lg:px-12">
-          {service.outcomes.map((outcome) => (
-            <div key={outcome} className="bg-[#f8f7f4] px-6 py-8">
-              <p className="text-sm font-medium leading-6 text-[#171717]">
-                {outcome}
-              </p>
-            </div>
-          ))}
+      <section className="border-y border-black/10 bg-white/55 px-5 py-16 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-7xl">
+          <p className="text-xs font-semibold uppercase tracking-normal text-[#8a847a]">
+            What you get
+          </p>
+          <div className="mt-6 grid gap-1 overflow-hidden border border-black/10 bg-black/10 lg:grid-cols-3">
+            {service.outcomes.map((outcome) => (
+              <div key={outcome} className="bg-[#f8f7f4] px-6 py-8">
+                <p className="text-sm font-medium leading-6 text-[#171717]">
+                  {outcome}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
       <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
-        <SectionHeader eyebrow="How it works" title="Designed around real operations">
+        <SectionHeader eyebrow="How it works" title="A clear path to a working system">
           <p>
-            Each service is scoped around the workflow, data, and business result
+            Each engagement is scoped around the task, data, and business result
             that needs to improve.
           </p>
         </SectionHeader>
@@ -86,6 +94,36 @@ export function ServiceDetailPage({ slug }: { slug: string }) {
               </p>
             </article>
           ))}
+        </div>
+      </section>
+
+      <section className="border-t border-black/10 px-5 pb-20 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-7xl pt-12">
+          <p className="text-xs font-semibold uppercase tracking-normal text-[#8a847a]">
+            Related services
+          </p>
+          <div className="mt-6 grid gap-px overflow-hidden border border-black/10 bg-black/10 sm:grid-cols-3">
+            {related.map((item) => (
+              <Link
+                key={item.slug}
+                href={`/services/${item.slug}`}
+                className="group bg-[#f8f7f4] p-6 transition hover:bg-white"
+              >
+                <h3 className="text-base font-medium tracking-normal text-[#171717]">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-[#686864]">
+                  {item.shortDescription}
+                </p>
+                <div className="mt-4 text-sm font-semibold text-[#2f6f5e]">
+                  Learn more{' '}
+                  <span className="inline-block transition group-hover:translate-x-1">
+                    -&gt;
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
