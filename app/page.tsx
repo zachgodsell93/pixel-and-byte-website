@@ -2,316 +2,226 @@ import { type Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 
+import { Button } from '@/components/Button'
 import { ContactSection } from '@/components/ContactSection'
-import { Container } from '@/components/Container'
-import { FadeIn, FadeInStagger } from '@/components/FadeIn'
-import { List, ListItem } from '@/components/List'
-import { SectionIntro } from '@/components/SectionIntro'
-import { StylizedImage } from '@/components/StylizedImage'
-import screenshotN8n from '@/images/n8n-screenshot.png'
-import imageLaptop from '@/images/laptop.jpg'
-import logoAnthropic from '@/images/logos/Anthropic.png'
-import logoOpenAI from '@/images/logos/OpenAI.png'
-import logoEinstein from '@/images/logos/Eisntein.png'
-import logoGemini from '@/images/logos/Gemini.png'
-import logoMake from '@/images/logos/Make.png'
-import logoN8n from '@/images/logos/N8N.png'
-import logoRelevance from '@/images/logos/relevance.png'
-import logoElevenLabs from '@/images/logos/elevenlabs.png'
-import logoLong from '@/images/logo-bw-long.png'
-
-import { type CaseStudy, type MDXEntry, loadCaseStudies } from '@/lib/mdx'
-
-const clients = [
-  ['OpenAI', logoOpenAI],
-  ['Anthropic', logoAnthropic],
-  ['Gemini', logoGemini],
-  ['Einstein', logoEinstein],
-  ['Make', logoMake],
-  ['N8N', logoN8n],
-  ['Relevance', logoRelevance],
-  ['ElevenLabs', logoElevenLabs],
-]
-
-function Clients() {
-  return (
-    <div className="rounded-4xl mt-24 bg-neutral-950 py-20 sm:mt-32 sm:py-32 lg:mt-56">
-      <Container>
-        <FadeIn className="flex items-center gap-x-8">
-          <h2 className="font-display text-center text-sm font-semibold tracking-wider text-white sm:text-left">
-            We only work with the best in class.
-          </h2>
-          <div className="h-px flex-auto bg-neutral-800" />
-        </FadeIn>
-        <FadeInStagger faster>
-          <ul
-            role="list"
-            className="mt-10 grid grid-cols-2 gap-x-8 gap-y-10 lg:grid-cols-4"
-          >
-            {clients.map(([client, logo], idx) => (
-              <li key={idx}>
-                <FadeIn className="flex h-full items-center justify-center">
-                  <Image
-                    src={logo}
-                    width={100}
-                    height={100}
-                    alt={client as string}
-                    unoptimized
-                  />
-                </FadeIn>
-              </li>
-            ))}
-          </ul>
-        </FadeInStagger>
-      </Container>
-    </div>
-  )
-}
-
-function AIServices() {
-  return (
-    <>
-      <SectionIntro
-        eyebrow="Artificial Intelligence"
-        title="We help you identify, explore and adapt to the new world of AI"
-        className="mt-24 sm:mt-32 lg:mt-40"
-      >
-        <p>
-          We are all on AI, we know that it is the future, but we also know that
-          it is difficult to navigate.
-        </p>
-      </SectionIntro>
-      <Container className="mt-16">
-        <div className="lg:flex lg:items-center lg:justify-end">
-          <div className="flex justify-center lg:w-1/2 lg:justify-end lg:pr-12">
-            <FadeIn className="w-[33.75rem] flex-none lg:w-[45rem]">
-              <StylizedImage
-                src={screenshotN8n}
-                sizes="(min-width: 1024px) 41rem, 31rem"
-                className="justify-center lg:justify-end"
-              />
-            </FadeIn>
-          </div>
-          <List className="mt-16 lg:mt-0 lg:w-1/2 lg:min-w-[33rem] lg:pl-4">
-            <ListItem
-              title="Autonomous Agent Development"
-              link="/services/ai-agent-development"
-            >
-              We specialize in developing sophisticated autonomous AI agents
-              designed to automate and streamline complex tasks. Our agents are
-              built to learn, adapt, and execute processes, including tasks such
-              as automated inbox management, meeting scheduling, and customized
-              workflow operations.
-            </ListItem>
-            <ListItem
-              title="AI Workflow Automation"
-              link="/services/ai-workflow-automation"
-            >
-              Our team excels in creating intelligent workflow automation
-              solutions. We leverage the latest AI frameworks and develop custom
-              logic to automate key business processes, allowing your team to
-              focus on strategic initiatives and core business functions.
-            </ListItem>
-            <ListItem
-              title="Conversational AI (Chatbots)"
-              link="/services/conversational-ai
-              "
-            >
-              We build AI-driven customer service systems that provide
-              personalized and efficient support. Our solutions include
-              intelligent chatbots capable of resolving complex customer
-              inquiries and sentiment analysis tools that provide valuable
-              insights into customer feedback.
-            </ListItem>
-            <ListItem
-              title="Voice AI Agents"
-              link="/services/ai-powered-voice-agents"
-            >
-              We build AI-powered voice assistants that can handle complex
-              tasks, such as scheduling, customer support, and data entry. Our
-              solutions leverage natural language processing and machine
-              learning to provide personalized and efficient interactions.
-            </ListItem>
-          </List>
-        </div>
-      </Container>
-    </>
-  )
-}
-
-function AIServicesTwo() {
-  return (
-    <div className="rounded-4xl bg-black pb-10">
-      <SectionIntro
-        eyebrow="Data and Consulting"
-        title="We help you identify, explore and respond to new technologies."
-        className="mt-24 sm:mt-16 sm:pt-16 lg:mt-20 lg:pt-20"
-        flip
-        invert
-      >
-        <p>
-          Before AI was barely a sparkle in someones eye, we were already
-          specializing in development and CRM development.
-        </p>
-      </SectionIntro>
-      <Container className="mt-16">
-        <div className="lg:flex lg:items-center lg:justify-end">
-          <List className="mt-16 lg:mt-0 lg:w-1/2 lg:min-w-[33rem] lg:pl-4">
-            <ListItem
-              title="Enterprise Consulting"
-              link="/services/enterprise-consultancy"
-              invert
-            >
-              <span className="text-neutral-400">
-                We provide expert guidance and recommendations to help you
-                navigate the complex landscape of AI and machine learning. Our
-                team of consultants will help you identify the right AI
-                solutions for your business and develop a strategy to implement
-                them effectively.
-              </span>
-            </ListItem>
-            <ListItem
-              title="Data Analytics & BI with AI"
-              link="/services/ai-powered-business-analytics"
-              invert
-            >
-              <span className="text-neutral-400">
-                We transform raw data into actionable insights with our
-                AI-powered business analytics services. Our team develops custom
-                dashboards and reporting systems that deliver clear,
-                comprehensive visualizations of your business data, enabling
-                informed and strategic decision-making.
-              </span>
-            </ListItem>
-          </List>
-          <div className="flex justify-center lg:w-1/2 lg:justify-end lg:pr-12">
-            <FadeIn className="w-[33.75rem] flex-none lg:w-[45rem]">
-              <StylizedImage
-                src={imageLaptop}
-                sizes="(min-width: 1024px) 41rem, 31rem"
-                className="justify-center lg:justify-end"
-              />
-            </FadeIn>
-          </div>
-        </div>
-      </Container>
-    </div>
-  )
-}
+import { SectionHeader } from '@/components/SectionHeader'
+import { WorkScroller } from '@/components/WorkScroller'
+import { about, hero, platformStrip, processSteps } from '@/content/site'
+import { services } from '@/content/services'
 
 export const metadata: Metadata = {
   description:
-    'Pixel and Byte empowers you with cutting-edge AI solutions. We make AI integration seamless and straightforward.',
+    'Pixel & Byte builds web apps, mobile apps, and AI systems, including $2k AI MVPs delivered in 5 days.',
 }
 
-function ComingSoon() {
+function PlatformStrip() {
   return (
-    <Container className="mt-40">
-      <FadeIn>
-        <Image src={logoLong} alt="Studio" />
-        <h2 className="font-display text-2xl font-semibold text-neutral-950">
-          Coming Soon
-        </h2>
-      </FadeIn>
-    </Container>
-  )
-}
-
-export default async function Home() {
-  let caseStudies = (await loadCaseStudies()).slice(0, 3)
-
-  return (
-    <>
-      <Container className="mt-24 sm:mt-32 md:mt-56">
-        <FadeIn className="max-w-3xl">
-          <h1 className="text-5xl font-bold uppercase tracking-tight text-neutral-950 [text-wrap:balance] sm:text-7xl">
-            Bringing Clarity to AI: Making It Black and{' '}
-            <span className="bg-black text-white">White</span>.
-          </h1>
-          <p className="mt-6 text-xl text-neutral-600">
-            Pixel and Byte delivers AI automation, agents, and chatbots that are
-            easy to implement and understand. No more confusion.
+    <section className="bg-[#eeece6] px-5 py-10 sm:px-8 lg:px-12">
+      <div className="mx-auto flex max-w-7xl flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-normal text-[#8a847a]">
+            {platformStrip.label}
           </p>
-        </FadeIn>
-      </Container>
-
-      <Clients />
-
-      {/* <CaseStudies caseStudies={caseStudies} /> */}
-
-      {/* <Testimonial
-        className="mt-24 sm:mt-32 lg:mt-40"
-        client={{ name: 'Phobia', logo: logoPhobiaDark }}
-      >
-        The team at Studio went above and beyond with our onboarding, even
-        finding a way to access the user’s microphone without triggering one of
-        those annoying permission dialogs.
-      </Testimonial> */}
-
-      <AIServices />
-      <AIServicesTwo />
-
-      <ContactSection />
-    </>
+          <p className="mt-1 text-lg font-medium tracking-normal text-[#171717]">
+            {platformStrip.value}
+          </p>
+        </div>
+        <div className="flex gap-8 overflow-x-auto pb-2 [scrollbar-width:none] lg:flex-wrap lg:justify-end lg:overflow-visible lg:pb-0 [&::-webkit-scrollbar]:hidden">
+          {platformStrip.logos.map((logo) => (
+            <div
+              key={logo.name}
+              className="flex h-9 flex-none items-center opacity-60 grayscale transition hover:opacity-100 hover:grayscale-0"
+            >
+              <Image
+                src={logo.image}
+                alt={logo.name}
+                width={120}
+                height={36}
+                className="h-full w-auto object-contain opacity-45 brightness-0"
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
   )
 }
 
-function CaseStudies({
-  caseStudies,
-}: {
-  caseStudies: Array<MDXEntry<CaseStudy>>
-}) {
+function ServicesPreview() {
   return (
-    <>
-      <SectionIntro
-        title="Harnessing technology for a brighter future"
-        className="mt-24 sm:mt-32 lg:mt-40"
+    <section id="services" className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
+      <SectionHeader
+        eyebrow="Services"
+        title={
+          <>
+            Built to <span className="font-serif italic">ship</span>
+          </>
+        }
       >
         <p>
-          We believe technology is the answer to the world’s greatest
-          challenges. It’s also the cause, so we find ourselves in bit of a
-          catch 22 situation.
+          Apps, AI-powered products, prototypes, and migrations for teams that
+          need to get from idea to production.
         </p>
-      </SectionIntro>
-      <Container className="mt-16">
-        <FadeInStagger className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          {caseStudies.map((caseStudy) => (
-            <FadeIn key={caseStudy.href} className="flex">
-              <article className="relative flex w-full flex-col rounded-3xl p-6 ring-1 ring-neutral-950/5 transition hover:bg-neutral-50 sm:p-8">
-                <h3>
-                  <Link href={caseStudy.href}>
-                    <span className="absolute inset-0 rounded-3xl" />
-                    <Image
-                      src={caseStudy.logo}
-                      alt={caseStudy.client}
-                      className="h-16 w-16"
-                      unoptimized
-                    />
-                  </Link>
-                </h3>
-                <p className="mt-6 flex gap-x-2 text-sm text-neutral-950">
-                  <time
-                    dateTime={caseStudy.date.split('-')[0]}
-                    className="font-semibold"
-                  >
-                    {caseStudy.date.split('-')[0]}
-                  </time>
-                  <span className="text-neutral-300" aria-hidden="true">
-                    /
-                  </span>
-                  <span>Case study</span>
-                </p>
-                <p className="font-display mt-6 text-2xl font-semibold text-neutral-950">
-                  {caseStudy.title}
-                </p>
-                <p className="mt-4 text-base text-neutral-600">
-                  {caseStudy.description}
-                </p>
-              </article>
-            </FadeIn>
+      </SectionHeader>
+
+      <div className="mt-12 grid overflow-hidden border border-black/10 bg-black/10 lg:grid-cols-3">
+        {services.map((service, index) => (
+          <Link
+            key={service.slug}
+            href={`/services/${service.slug}`}
+            className="group bg-[#f8f7f4] p-7 transition hover:bg-white"
+          >
+            <div className="mb-10 text-sm text-[#9c968d]">
+              {String(index + 1).padStart(2, '0')}
+            </div>
+            <h3 className="text-xl font-medium tracking-normal text-[#171717]">
+              {service.title}
+            </h3>
+            <p className="mt-3 text-sm leading-6 text-[#686864]">
+              {service.shortDescription}
+            </p>
+            <div className="mt-6 text-sm font-semibold text-[#2d5a4a]">
+              Learn more <span className="transition group-hover:translate-x-1">-&gt;</span>
+            </div>
+          </Link>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function AboutPreview() {
+  return (
+    <section id="about" className="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[0.85fr_1.15fr] lg:px-12">
+      <div className="overflow-hidden rounded-lg bg-[#ece9e2]">
+        <Image
+          src={about.image}
+          alt=""
+          sizes="(min-width: 1024px) 34rem, 100vw"
+          className="aspect-[4/5] h-full w-full object-cover grayscale"
+        />
+      </div>
+      <div>
+        <SectionHeader eyebrow={about.eyebrow} title={about.title}>
+          <p>{about.intro}</p>
+        </SectionHeader>
+        <p className="mt-6 max-w-3xl text-lg font-light leading-8 text-[#686864]">
+          {about.body}
+        </p>
+        <div className="mt-10 divide-y divide-black/10 border-y border-black/10">
+          {about.details.map((detail) => (
+            <div
+              key={detail.label}
+              className="grid gap-2 py-5 sm:grid-cols-[10rem_1fr]"
+            >
+              <div className="text-xs font-semibold uppercase tracking-normal text-[#8a847a]">
+                {detail.label}
+              </div>
+              <div className="font-medium text-[#171717]">{detail.value}</div>
+            </div>
           ))}
-        </FadeInStagger>
-      </Container>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function ProcessPreview() {
+  return (
+    <section className="border-y border-black/10 bg-white/55 px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
+      <div className="mx-auto max-w-7xl">
+        <SectionHeader
+          eyebrow="Process"
+          title={
+            <>
+              Calm delivery, <span className="font-serif italic">clear steps</span>
+            </>
+          }
+        >
+          <p>
+            The same lightweight delivery rhythm applies whether the output is a
+            5-day MVP, full product build, AI system, or scale-ready migration.
+          </p>
+        </SectionHeader>
+        <div className="mt-12 grid gap-px overflow-hidden border border-black/10 bg-black/10 lg:grid-cols-4">
+          {processSteps.map((step, index) => (
+            <article key={step.title} className="bg-[#f8f7f4] p-7">
+              <div className="mb-8 text-sm text-[#9c968d]">
+                {String(index + 1).padStart(2, '0')}
+              </div>
+              <h3 className="text-lg font-medium tracking-normal text-[#171717]">
+                {step.title}
+              </h3>
+              <p className="mt-3 text-sm leading-6 text-[#686864]">
+                {step.description}
+              </p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export default function Home() {
+  return (
+    <>
+      <section className="mx-auto flex min-h-[68vh] max-w-7xl flex-col items-center justify-center overflow-hidden px-5 py-16 text-center sm:px-8 sm:py-20 lg:px-12">
+        <div className="w-full animate-fade-up">
+          <h1 className="mx-auto max-w-5xl text-5xl font-light tracking-normal text-[#171717] [text-wrap:balance] sm:text-7xl lg:text-8xl">
+            {hero.title}
+            <br />
+            <span className="font-serif italic">{hero.titleAccent}</span>
+          </h1>
+          <p className="mx-auto mt-7 max-w-2xl text-lg leading-8 text-[#686864] sm:text-xl">
+            {hero.subtitle}
+          </p>
+          <div className="mx-auto mt-10 flex w-full max-w-sm flex-col justify-center gap-3 sm:max-w-none sm:flex-row">
+            <Button href={hero.ctas[0].href} className="w-full sm:w-auto">
+              {hero.ctas[0].label}
+            </Button>
+            <Button href={hero.ctas[1].href} variant="secondary" className="w-full sm:w-auto">
+              {hero.ctas[1].label}
+            </Button>
+          </div>
+        </div>
+        <div className="mt-14 grid w-full max-w-3xl grid-cols-1 gap-8 border-t border-black/10 pt-10 sm:grid-cols-3">
+          {hero.stats.map((stat) => (
+            <div key={stat.label} className="text-center">
+              <div className="text-3xl font-medium tracking-normal text-[#171717]">
+                {stat.value}
+              </div>
+              <div className="mt-1 text-xs font-semibold uppercase tracking-normal text-[#8a847a]">
+                {stat.label}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <PlatformStrip />
+
+      <section id="work" className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
+        <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
+          <SectionHeader
+            eyebrow="Work"
+            title="Thoughtful AI meets real-world operations"
+          >
+            <p>
+              A snapshot of the apps, AI systems, prototypes, and product
+              rebuilds Pixel & Byte can design and ship.
+            </p>
+          </SectionHeader>
+        </div>
+        <div className="mt-10">
+          <WorkScroller />
+        </div>
+      </section>
+
+      <ServicesPreview />
+      <AboutPreview />
+      <ProcessPreview />
+      <ContactSection />
     </>
   )
 }

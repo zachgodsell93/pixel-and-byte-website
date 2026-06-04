@@ -21,7 +21,7 @@ export function Values({ flip = false }: { flip?: boolean }) {
       >
         <p>
           We combine cutting-edge AI capabilities with deep business
-          understanding to create solutions that don't just implement
+          understanding to create solutions that don&apos;t just implement
           technology, but transform how you operate. Our values guide every
           aspect of how we work with you to achieve meaningful results.
         </p>

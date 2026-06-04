@@ -41,7 +41,7 @@ export function SectionIntro({
           )}
           <span
             className={clsx(
-              'font-display block tracking-tight [text-wrap:balance]',
+              'font-display block tracking-normal [text-wrap:balance]',
               smaller
                 ? 'text-2xl font-semibold'
                 : 'text-4xl font-medium sm:text-5xl',

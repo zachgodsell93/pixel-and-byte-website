@@ -1,73 +1,65 @@
-'use client';
+'use client'
 
-import { useId, useState } from 'react';
-import { Button } from '@/components/Button';
-import { FadeIn } from '@/components/FadeIn';
+import { useId, useState } from 'react'
 
-function TextInput({
+import { Button } from '@/components/Button'
+
+function Field({
   label,
+  multiline = false,
   ...props
-}: React.ComponentPropsWithoutRef<'input'> & { label: string }) {
-  let id = useId();
+}: (
+  | React.ComponentPropsWithoutRef<'input'>
+  | React.ComponentPropsWithoutRef<'textarea'>
+) & {
+  label: string
+  multiline?: boolean
+}) {
+  const id = useId()
+  const className =
+    'mt-2 w-full rounded-lg border border-black/15 bg-white px-4 py-3 text-sm text-[#171717] outline-none transition placeholder:text-[#aaa39a] focus:border-[#2d5a4a] focus:ring-4 focus:ring-[#2d5a4a]/10'
 
   return (
-    <div className="group relative z-0 transition-all focus-within:z-10">
-      <input
-        type="text"
-        id={id}
-        {...props}
-        placeholder=" "
-        className="focus:outline-hidden peer block w-full border border-neutral-300 bg-transparent px-6 pb-4 pt-12 text-base/6 text-neutral-950 ring-4 ring-transparent transition focus:border-neutral-950 focus:ring-neutral-950/5 group-first:rounded-t-2xl group-last:rounded-b-2xl"
-      />
+    <div>
       <label
         htmlFor={id}
-        className="peer-not-placeholder-shown:-translate-y-4 peer-not-placeholder-shown:scale-75 peer-not-placeholder-shown:font-semibold peer-not-placeholder-shown:text-neutral-950 pointer-events-none absolute left-6 top-1/2 -mt-3 origin-left text-base/6 text-neutral-500 transition-all duration-200 peer-focus:-translate-y-4 peer-focus:scale-75 peer-focus:font-semibold peer-focus:text-neutral-950"
+        className="text-xs font-semibold uppercase tracking-normal text-[#8a847a]"
       >
         {label}
       </label>
+      {multiline ? (
+        <textarea
+          id={id}
+          rows={5}
+          className={className}
+          {...(props as React.ComponentPropsWithoutRef<'textarea'>)}
+        />
+      ) : (
+        <input
+          id={id}
+          className={className}
+          {...(props as React.ComponentPropsWithoutRef<'input'>)}
+        />
+      )}
     </div>
-  );
-}
-
-function TextArea({
-  label,
-  ...props
-}: React.ComponentPropsWithoutRef<'textarea'> & { label: string }) {
-  let id = useId();
-
-  return (
-    <div className="group relative z-0 transition-all focus-within:z-10">
-      <textarea
-        id={id}
-        {...props}
-        placeholder=" "
-        className="focus:outline-hidden peer block w-full border border-neutral-300 bg-transparent px-6 pb-4 pt-12 text-base/6 text-neutral-950 ring-4 ring-transparent transition focus:border-neutral-950 focus:ring-neutral-950/5 group-first:rounded-t-2xl group-last:rounded-b-2xl"
-      />
-      <label
-        htmlFor={id}
-        className="peer-not-placeholder-shown:-translate-y-4 peer-not-placeholder-shown:scale-75 peer-not-placeholder-shown:font-semibold peer-not-placeholder-shown:text-neutral-950 pointer-events-none absolute left-6 top-1/2 -mt-3 origin-left text-base/6 text-neutral-500 transition-all duration-200 peer-focus:-translate-y-4 peer-focus:scale-75 peer-focus:font-semibold peer-focus:text-neutral-950"
-      >
-        {label}
-      </label>
-    </div>
-  );
+  )
 }
 
 export function ContactForm() {
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false)
   const [formStatus, setFormStatus] = useState<{
-    type: 'success' | 'error' | null;
-    message: string;
-  }>({ type: null, message: '' });
+    type: 'success' | 'error' | null
+    message: string
+  }>({ type: null, message: '' })
 
-  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setIsSubmitting(true);
-    setFormStatus({ type: null, message: '' });
-    
-    const formData = new FormData(e.currentTarget);
-    const formValues = Object.fromEntries(formData.entries());
-    
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setIsSubmitting(true)
+    setFormStatus({ type: null, message: '' })
+
+    const formData = new FormData(event.currentTarget)
+    const formValues = Object.fromEntries(formData.entries())
+
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
@@ -75,67 +67,77 @@ export function ContactForm() {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify(formValues),
-      });
-      
-      const result = await response.json();
-      
+      })
+
+      const result = await response.json()
+
       if (response.ok) {
         setFormStatus({
           type: 'success',
-          message: 'Thank you for your message! We will get back to you soon.'
-        });
-        (e.target as HTMLFormElement).reset();
+          message: 'Thanks. Your message has been sent.',
+        })
+        event.currentTarget.reset()
       } else {
         setFormStatus({
           type: 'error',
-          message: result.error || 'Failed to send message. Please try again.'
-        });
+          message: result.error || 'Could not send the message. Try again.',
+        })
       }
     } catch (error) {
-      console.error('Error submitting form:', error);
+      console.error('Error submitting form:', error)
       setFormStatus({
         type: 'error',
-        message: 'An error occurred. Please try again later.'
-      });
+        message: 'Something went wrong. Try again later.',
+      })
     } finally {
-      setIsSubmitting(false);
+      setIsSubmitting(false)
     }
   }
 
   return (
-    <FadeIn className="lg:order-last">
-      <form onSubmit={handleSubmit}>
-        <h2 className="font-display text-base font-semibold text-neutral-950">
-          Enquiries
-        </h2>
-        
-        {formStatus.type && (
-          <div className={`mt-4 p-4 rounded-lg ${formStatus.type === 'success' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`}>
-            {formStatus.message}
-          </div>
-        )}
-        
-        <div className="isolate mt-6 -space-y-px rounded-2xl bg-white/50">
-          <TextInput label="Name" name="name" autoComplete="name" required />
-          <TextInput
-            label="Email"
-            type="email"
-            name="email"
-            autoComplete="email"
-            required
-          />
-          <TextInput
-            label="Company"
-            name="company"
-            autoComplete="organization"
-          />
-          <TextInput label="Phone" type="tel" name="phone" autoComplete="tel" />
-          <TextArea label="Message" name="message" required />
+    <form
+      onSubmit={handleSubmit}
+      className="rounded-lg border border-black/10 bg-white p-6 shadow-xl shadow-black/5 sm:p-8"
+    >
+      <h2 className="text-2xl font-medium tracking-normal text-[#171717]">
+        Tell us what you are trying to build
+      </h2>
+      <p className="mt-3 text-sm leading-6 text-[#686864]">
+        Share the app, workflow, bottleneck, or AI idea. We will reply with the
+        best next step.
+      </p>
+
+      {formStatus.type && (
+        <div
+          className={
+            formStatus.type === 'success'
+              ? 'mt-6 rounded-lg border border-[#2d5a4a]/20 bg-[#2d5a4a]/10 p-4 text-sm font-medium text-[#2d5a4a]'
+              : 'mt-6 rounded-lg border border-red-200 bg-red-50 p-4 text-sm font-medium text-red-700'
+          }
+        >
+          {formStatus.message}
         </div>
-        <Button type="submit" className="mt-10" disabled={isSubmitting}>
-          {isSubmitting ? 'Sending...' : 'Let\'s work together'}
-        </Button>
-      </form>
-    </FadeIn>
-  );
+      )}
+
+      <div className="mt-8 grid gap-5">
+        <Field label="Name" name="name" autoComplete="name" required />
+        <Field
+          label="Email"
+          type="email"
+          name="email"
+          autoComplete="email"
+          required
+        />
+        <div className="grid gap-5 sm:grid-cols-2">
+          <Field label="Company" name="company" autoComplete="organization" />
+          <Field label="Phone" type="tel" name="phone" autoComplete="tel" />
+        </div>
+        <Field label="Message" name="message" required multiline />
+      </div>
+
+      <Button type="submit" className="mt-8 w-full sm:w-auto" disabled={isSubmitting}>
+        {isSubmitting ? 'Sending...' : 'Send message'}
+      </Button>
+    </form>
+  )
 }

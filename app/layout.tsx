@@ -1,53 +1,34 @@
-import { type Metadata } from 'next'
 import Script from 'next/script'
+import { type Metadata } from 'next'
 
 import { RootLayout } from '@/components/RootLayout'
 import { Analytics } from '@vercel/analytics/react'
-import { Container } from '@/components/Container'
-import { FadeIn } from '@/components/FadeIn'
-import Image from 'next/image'
-import logoLong from '@/images/logo-bw-long.png'
 import PlausibleProvider from 'next-plausible'
+import { siteConfig } from '@/content/site'
 import '@/styles/tailwind.css'
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.baseUrl),
   title: {
-    template: '%s - Pixel and Byte',
-    default: 'AI Solutions Brisbane | Pixel & Byte',
+    template: `%s - ${siteConfig.name}`,
+    default: `Apps & AI Systems | ${siteConfig.name}`,
+  },
+  description:
+    'Pixel & Byte builds web apps, mobile apps, and AI systems, including $2k AI MVPs delivered in 5 days.',
+  openGraph: {
+    title: `Apps & AI Systems | ${siteConfig.name}`,
+    description:
+      'Web apps, mobile apps, and AI-powered MVPs built to ship.',
+    url: siteConfig.baseUrl,
+    siteName: siteConfig.name,
+    type: 'website',
   },
 }
 
-function ComingSoon() {
-  return (
-    <Container className="mt-40">
-      <FadeIn>
-        <Image src={logoLong} alt="Studio" />
-        <h2 className="font-display text-center text-2xl font-semibold text-neutral-950">
-          We are building something new
-        </h2>
-        <h3 className="font-display text-center text-2xl font-semibold text-neutral-950">
-          01.04.25
-        </h3>
-      </FadeIn>
-    </Container>
-  )
-}
-
 export default function Layout({ children }: { children: React.ReactNode }) {
-  // const comingSoon = process.env.NODE_ENV === 'production'
-  // if (comingSoon) {
-  //   return (
-  //     <html lang="en" className="h-full bg-neutral-50 text-base antialiased">
-  //       <body className="flex min-h-full flex-col">
-  //         <ComingSoon />
-  //         <Analytics />
-  //       </body>
-  //     </html>
-  //   )
-  // }
   return (
-    <html lang="en" className="h-full bg-neutral-950 text-base antialiased">
-      <body className="flex min-h-full flex-col">
+    <html lang="en" className="h-full scroll-smooth bg-[#f8f7f4] text-base antialiased">
+      <body className="flex min-h-full flex-col overflow-x-hidden">
         <PlausibleProvider domain="pixelandbyte.com.au">
           <RootLayout>{children}</RootLayout>
           <Analytics />

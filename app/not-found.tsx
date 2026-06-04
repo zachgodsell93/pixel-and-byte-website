@@ -1,28 +1,23 @@
 import Link from 'next/link'
 
-import { Container } from '@/components/Container'
-import { FadeIn } from '@/components/FadeIn'
-
 export default function NotFound() {
   return (
-    <Container className="flex h-full items-center pt-24 sm:pt-32 lg:pt-40">
-      <FadeIn className="flex max-w-xl flex-col items-center text-center">
-        <p className="font-display text-4xl font-semibold text-neutral-950 sm:text-5xl">
-          404
-        </p>
-        <h1 className="mt-4 font-display text-2xl font-semibold text-neutral-950">
-          Page not found
-        </h1>
-        <p className="mt-2 text-sm text-neutral-600">
-          Sorry, we couldn’t find the page you’re looking for.
-        </p>
-        <Link
-          href="/"
-          className="mt-4 text-sm font-semibold text-neutral-950 transition hover:text-neutral-700"
-        >
-          Go to the home page
-        </Link>
-      </FadeIn>
-    </Container>
+    <section className="mx-auto flex min-h-[70vh] max-w-7xl flex-col items-center justify-center px-5 py-20 text-center sm:px-8 lg:px-12">
+      <p className="text-sm font-semibold uppercase tracking-normal text-[#6b766f]">
+        404
+      </p>
+      <h1 className="mt-4 text-5xl font-light tracking-normal text-[#171717]">
+        Page not found
+      </h1>
+      <p className="mt-5 max-w-lg text-base leading-7 text-[#686864]">
+        The page may have moved during the site overhaul.
+      </p>
+      <Link
+        href="/"
+        className="mt-8 rounded-lg bg-[#2d5a4a] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#24483c]"
+      >
+        Go home
+      </Link>
+    </section>
   )
 }

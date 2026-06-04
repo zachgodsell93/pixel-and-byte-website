@@ -3,6 +3,7 @@ import clsx from 'clsx'
 
 type ButtonProps = {
   invert?: boolean
+  variant?: 'primary' | 'secondary' | 'ghost'
 } & (
   | React.ComponentPropsWithoutRef<typeof Link>
   | (React.ComponentPropsWithoutRef<'button'> & { href?: undefined })
@@ -10,19 +11,29 @@ type ButtonProps = {
 
 export function Button({
   invert = false,
+  variant,
   className,
   children,
   ...props
 }: ButtonProps) {
+  let resolvedVariant = variant ?? 'primary'
+
   className = clsx(
+    'inline-flex items-center justify-center rounded-lg px-5 py-3 text-sm font-semibold transition',
+    resolvedVariant === 'primary' &&
+      invert &&
+      'bg-white text-[#171717] shadow-sm shadow-black/10 hover:-translate-y-0.5 hover:bg-[#f1eee8]',
+    resolvedVariant === 'primary' &&
+      !invert &&
+      'bg-[#2d5a4a] text-white shadow-sm shadow-[#2d5a4a]/20 hover:-translate-y-0.5 hover:bg-[#24483c] hover:shadow-lg hover:shadow-[#2d5a4a]/25',
+    resolvedVariant === 'secondary' &&
+      'border border-black/15 bg-transparent text-[#171717] hover:-translate-y-0.5 hover:border-[#2d5a4a] hover:text-[#2d5a4a]',
+    resolvedVariant === 'ghost' &&
+      'px-0 py-0 text-[#2d5a4a] hover:text-[#24483c]',
     className,
-    'inline-flex rounded-full px-4 py-1.5 text-sm font-semibold transition',
-    invert
-      ? 'bg-white text-neutral-950 hover:bg-neutral-200'
-      : 'bg-neutral-950 text-white hover:bg-neutral-800',
   )
 
-  let inner = <span className="relative top-px">{children}</span>
+  let inner = <span>{children}</span>
 
   if (typeof props.href === 'undefined') {
     return (

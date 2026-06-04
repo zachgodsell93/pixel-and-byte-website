@@ -78,7 +78,7 @@ export default function EmailDialog({
               leaveFrom="opacity-100 scale-100"
               leaveTo="opacity-0 scale-95"
             >
-              <Dialog.Panel className="w-full max-w-md transform overflow-hidden rounded-2xl bg-white p-6 text-left align-middle shadow-xl transition-all">
+              <Dialog.Panel className="w-full max-w-md transform overflow-hidden rounded-lg bg-white p-6 text-left align-middle shadow-xl transition-all">
                 <Dialog.Title
                   as="h3"
                   className="text-lg font-medium leading-6 text-neutral-950"
@@ -128,7 +128,7 @@ export default function EmailDialog({
                   </form>
                 ) : (
                   <div className="mt-6 text-center">
-                    <div className="mx-auto inline-flex rounded-full bg-green-100 p-2">
+                    <div className="mx-auto inline-flex rounded-lg bg-green-100 p-2">
                       <svg
                         className="h-6 w-6 text-green-600"
                         xmlns="http://www.w3.org/2000/svg"

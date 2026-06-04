@@ -1,243 +1,95 @@
 import { type Metadata } from 'next'
 import Image from 'next/image'
 
-import { Border } from '@/components/Border'
 import { ContactSection } from '@/components/ContactSection'
-import { Container } from '@/components/Container'
-import { FadeIn, FadeInStagger } from '@/components/FadeIn'
-import { GridList, GridListItem } from '@/components/GridList'
-import { PageIntro } from '@/components/PageIntro'
-import { PageLinks } from '@/components/PageLinks'
-import { SectionIntro } from '@/components/SectionIntro'
-import { StatList, StatListItem } from '@/components/StatList'
-import imageAngelaFisher from '@/images/team/angela-fisher.jpg'
-import imageBenjaminRussel from '@/images/team/benjamin-russel.jpg'
-import imageBlakeReid from '@/images/team/blake-reid.jpg'
-import imageChelseaHagon from '@/images/team/chelsea-hagon.jpg'
-import imageDriesVincent from '@/images/team/dries-vincent.jpg'
-import imageEmmaDorsey from '@/images/team/emma-dorsey.jpg'
-import imageJeffreyWebb from '@/images/team/jeffrey-webb.jpg'
-import imageKathrynMurphy from '@/images/team/kathryn-murphy.jpg'
-import imageLeonardKrasner from '@/images/team/leonard-krasner.jpg'
-import imageLeslieAlexander from '@/images/team/leslie-alexander.jpg'
-import imageMichaelFoster from '@/images/team/michael-foster.jpg'
-import imageWhitneyFrancis from '@/images/team/whitney-francis.jpg'
-import { loadArticles } from '@/lib/mdx'
-import { Values } from '@/components/Values'
-
-function Culture() {
-  return (
-    <div className="rounded-4xl mt-24 bg-neutral-950 py-24 sm:mt-32 lg:mt-40 lg:py-32">
-      <SectionIntro
-        eyebrow="Our culture"
-        title="Where AI innovation meets human ingenuity"
-        invert
-      >
-        <p>
-          We're united by our commitment to ethical innovation and meaningful
-          impact in everything we create.
-        </p>
-      </SectionIntro>
-      <Container className="mt-16">
-        <GridList>
-          <GridListItem title="Innovation Mindset" invert>
-            Encouraging team members to explore cutting-edge AI approaches and
-            stay ahead of industry developments.
-          </GridListItem>
-          <GridListItem title="Ethical" invert>
-            Building responsible AI solutions with consideration for fairness,
-            transparency, and societal impact.
-          </GridListItem>
-          <GridListItem title="Velocity with Purpose" invert>
-            Prioritizing rapid development cycles without sacrificing quality,
-            moving quickly toward meaningful outcomes rather than speed for its
-            own sake
-          </GridListItem>
-        </GridList>
-      </Container>
-    </div>
-  )
-}
-
-const team = [
-  {
-    title: 'Leadership',
-    people: [
-      {
-        name: 'Leslie Alexander',
-        role: 'Co-Founder / CEO',
-        image: { src: imageLeslieAlexander },
-      },
-      {
-        name: 'Michael Foster',
-        role: 'Co-Founder / CTO',
-        image: { src: imageMichaelFoster },
-      },
-      {
-        name: 'Dries Vincent',
-        role: 'Partner & Business Relations',
-        image: { src: imageDriesVincent },
-      },
-    ],
-  },
-  {
-    title: 'Team',
-    people: [
-      {
-        name: 'Chelsea Hagon',
-        role: 'Senior Developer',
-        image: { src: imageChelseaHagon },
-      },
-      {
-        name: 'Emma Dorsey',
-        role: 'Senior Designer',
-        image: { src: imageEmmaDorsey },
-      },
-      {
-        name: 'Leonard Krasner',
-        role: 'VP, User Experience',
-        image: { src: imageLeonardKrasner },
-      },
-      {
-        name: 'Blake Reid',
-        role: 'Junior Copywriter',
-        image: { src: imageBlakeReid },
-      },
-      {
-        name: 'Kathryn Murphy',
-        role: 'VP, Human Resources',
-        image: { src: imageKathrynMurphy },
-      },
-      {
-        name: 'Whitney Francis',
-        role: 'Content Specialist',
-        image: { src: imageWhitneyFrancis },
-      },
-      {
-        name: 'Jeffrey Webb',
-        role: 'Account Coordinator',
-        image: { src: imageJeffreyWebb },
-      },
-      {
-        name: 'Benjamin Russel',
-        role: 'Senior Developer',
-        image: { src: imageBenjaminRussel },
-      },
-      {
-        name: 'Angela Fisher',
-        role: 'Front-end Developer',
-        image: { src: imageAngelaFisher },
-      },
-    ],
-  },
-]
-
-function Team() {
-  return (
-    <Container className="mt-24 sm:mt-32 lg:mt-40">
-      <div className="space-y-24">
-        {team.map((group) => (
-          <FadeInStagger key={group.title}>
-            <Border as={FadeIn} />
-            <div className="grid grid-cols-1 gap-6 pt-12 sm:pt-16 lg:grid-cols-4 xl:gap-8">
-              <FadeIn>
-                <h2 className="font-display text-2xl font-semibold text-neutral-950">
-                  {group.title}
-                </h2>
-              </FadeIn>
-              <div className="lg:col-span-3">
-                <ul
-                  role="list"
-                  className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:gap-8"
-                >
-                  {group.people.map((person) => (
-                    <li key={person.name}>
-                      <FadeIn>
-                        <div className="group relative overflow-hidden rounded-3xl bg-neutral-100">
-                          <Image
-                            alt=""
-                            {...person.image}
-                            className="h-96 w-full object-cover grayscale transition duration-500 motion-safe:group-hover:scale-105"
-                          />
-                          <div className="bg-linear-to-t absolute inset-0 flex flex-col justify-end from-black to-black/0 to-40% p-6">
-                            <p className="font-display text-base/6 font-semibold tracking-wide text-white">
-                              {person.name}
-                            </p>
-                            <p className="mt-2 text-sm text-white">
-                              {person.role}
-                            </p>
-                          </div>
-                        </div>
-                      </FadeIn>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </FadeInStagger>
-        ))}
-      </div>
-    </Container>
-  )
-}
+import { SectionHeader } from '@/components/SectionHeader'
+import { about, processSteps, siteConfig } from '@/content/site'
 
 export const metadata: Metadata = {
-  title: 'About Us',
+  title: 'About',
   description:
-    'Transforming businesses through intelligent automation and strategic AI implementation..',
+    'Learn about Pixel & Byte, an app and AI product studio based in Queensland.',
 }
 
-export default async function About() {
-  let blogArticles = (await loadArticles()).slice(0, 2)
-
+export default function About() {
   return (
     <>
-      <PageIntro eyebrow="About us" title="AI Innovation at Scale">
-        <p>
-          Transforming businesses through intelligent automation and strategic
-          AI implementation.
-        </p>
-        <div className="mt-10 max-w-2xl space-y-6 text-base">
-          <p>
-            We are a specialized AI development agency focused on creating
-            practical, powerful solutions that drive real business outcomes. Our
-            team brings together deep technical expertise in autonomous agents,
-            workflow automation, conversational interfaces, and voice AI with
-            strategic consulting experience that ensures technology serves your
-            business goals, not the other way around.
+      <section className="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:px-12">
+        <div className="overflow-hidden rounded-lg bg-[#ece9e2]">
+          <Image
+            src={about.image}
+            alt=""
+            sizes="(min-width: 1024px) 34rem, 100vw"
+            className="aspect-[4/5] h-full w-full object-cover grayscale"
+          />
+        </div>
+        <div>
+          <p className="mb-4 text-xs font-semibold uppercase tracking-normal text-[#6b766f]">
+            About
           </p>
+          <h1 className="max-w-4xl text-5xl font-light tracking-normal text-[#171717] [text-wrap:balance] sm:text-6xl">
+            Apps and AI systems, built close to the work
+          </h1>
+          <p className="mt-7 text-lg leading-8 text-[#686864]">{about.intro}</p>
+          <p className="mt-5 text-lg leading-8 text-[#686864]">{about.body}</p>
+        </div>
+      </section>
+
+      <section className="border-y border-black/10 bg-white/55 px-5 py-20 sm:px-8 lg:px-12">
+        <div className="mx-auto grid max-w-7xl gap-1 overflow-hidden border border-black/10 bg-black/10 lg:grid-cols-4">
+          {about.details.map((detail) => (
+            <div key={detail.label} className="bg-[#f8f7f4] p-6">
+              <div className="text-xs font-semibold uppercase tracking-normal text-[#8a847a]">
+                {detail.label}
+              </div>
+              <div className="mt-3 font-medium leading-6 text-[#171717]">
+                {detail.value}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
+        <SectionHeader
+          eyebrow="Principles"
+          title="A pragmatic delivery style for AI work"
+        >
           <p>
-            Founded on the principle that AI should be accessible and impactful
-            for organizations of all sizes, we take a collaborative approach to
-            every project. We work closely with our clients to understand their
-            unique challenges, develop tailored AI solutions that integrate
-            seamlessly with existing systems, and provide ongoing support to
-            ensure lasting value. Whether you're looking to automate routine
-            tasks, enhance customer experiences, or gain deeper insights from
-            your data, our proven methodologies and continuous innovation
-            deliver results that matter.
+            Pixel & Byte treats software as product infrastructure. The first
+            build needs a clear user, a useful flow, and a path to the next
+            version.
+          </p>
+        </SectionHeader>
+        <div className="mt-12 grid gap-px overflow-hidden border border-black/10 bg-black/10 lg:grid-cols-4">
+          {processSteps.map((step, index) => (
+            <article key={step.title} className="bg-[#f8f7f4] p-7">
+              <div className="mb-8 text-sm text-[#9c968d]">
+                {String(index + 1).padStart(2, '0')}
+              </div>
+              <h2 className="text-lg font-medium tracking-normal text-[#171717]">
+                {step.title}
+              </h2>
+              <p className="mt-3 text-sm leading-6 text-[#686864]">
+                {step.description}
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="px-5 pb-20 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-7xl border-y border-black/10 py-8">
+          <p className="text-xs font-semibold uppercase tracking-normal text-[#8a847a]">
+            Studio
+          </p>
+          <p className="mt-3 max-w-3xl text-2xl font-light leading-9 tracking-normal text-[#171717]">
+            {siteConfig.name} is intentionally focused: fewer handoffs, clearer
+            accountability, and build decisions made by people close to the
+            technical work.
           </p>
         </div>
-      </PageIntro>
-      <Container className="mt-16">
-        <StatList>
-          <StatListItem value="14" label="Businesses adopting AI" />
-          <StatListItem value="93" label="AI Agents Deployed" />
-          <StatListItem value="$4M+" label="Cost Reduction" />
-        </StatList>
-      </Container>
-
-      <Culture />
-      <Values flip />
-
-      {/* <Team /> */}
-
-      {/* <PageLinks
-        className="mt-24 sm:mt-32 lg:mt-40"
-        title="From the blog"
-        intro="Our team of experienced designers and developers has just one thing on their mind; working on your ideas to draw a smile on the face of your users worldwide. From conducting Brand Sprints to UX Design."
-        pages={blogArticles}
-      /> */}
+      </section>
 
       <ContactSection />
     </>
